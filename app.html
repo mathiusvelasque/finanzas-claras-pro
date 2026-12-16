@@ -515,22 +515,58 @@ function vPsto() {
   </div>
   <div class="sec-title">Real vs presupuesto</div>`;
   h += cats.map(c => {
-    const pct = +P.pct[c] || 0, dest = P.ingreso * pct / 100, real = st.byCat[c] || 0;
+    const pct = +P.pct[c] || 0, dest = Math.round(P.ingreso * pct) / 100, real = st.byCat[c] || 0;
     const ratio = dest ? real / dest : (real ? 2 : 0);
     const col = ratio > 1 ? 'var(--clay)' : ratio > .85 ? 'var(--sand)' : colorOf(c);
     const pill = !dest ? '<span class="pill n">sin límite</span>' : ratio > 1 ? `<span class="pill r">+${fmt(real - dest)}</span>` : `<span class="pill g">quedan ${fmt(dest - real)}</span>`;
-    return `<div class="card"><div style="display:flex;align-items:center;gap:10px"><span style="font-size:18px">${iconOf(c)}</span><b style="flex:1;font-size:14px">${esc(label(c))}</b>
-      <div style="display:flex;align-items:center;gap:4px"><input class="inp num" style="width:64px;padding:7px 8px;text-align:right;font-size:15px" inputmode="numeric" value="${pct}" onchange="setPct('${esc(c)}',this.value)"><span class="muted" style="font-size:13px">%</span></div></div>
+    const sug = Math.max(0, Math.round((dest - real) * 100) / 100) || Math.round(dest * 100) / 100;
+    const isSav = SAVINGS.includes(c);
+    return `<div class="card"><div style="display:flex;align-items:center;gap:8px"><span style="font-size:18px">${iconOf(c)}</span><b style="flex:1;font-size:14px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(label(c))}</b>
+      <div style="display:flex;align-items:center;gap:4px;flex-shrink:0"><span class="muted" style="font-size:12px">${esc(S.cur)}</span><input class="inp num" style="width:78px;padding:6px 7px;text-align:right;font-size:14px" inputmode="decimal" value="${dest}" onchange="setMontoPsto('${esc(c)}',this.value)"><input class="inp num" style="width:52px;padding:6px 6px;text-align:right;font-size:14px" inputmode="decimal" value="${Math.round(pct*10)/10}" onchange="setPct('${esc(c)}',this.value)"><span class="muted" style="font-size:12px">%</span></div></div>
       <div class="bar" style="margin-top:10px"><i style="width:${Math.min(100, ratio * 100).toFixed(1)}%;background:${col}"></i></div>
-      <div style="display:flex;justify-content:space-between;margin-top:8px;font-size:12.5px"><span class="muted num">${fmt(real)} de ${fmt(dest)}</span>${pill}</div></div>`;
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:10px;font-size:12.5px"><div><span class="muted num">${fmt(real)} de ${fmt(dest)}</span> <span style="margin-left:4px">${pill}</span></div>
+      <button class="btn sm sage" style="padding:7px 12px;font-size:12px" onclick="openQuickPay('${esc(c)}','${esc(label(c))}',${sug})">${isSav ? '+ Aportar' : '💸 Pagar'}</button></div></div>`;
   }).join('');
   const totF = S.fijos.reduce((s, f) => s + (+f.m || 0), 0);
+  const movsMes = S.movs.filter(m => inMonth(m, curMonth) && m.tipo === 'EGRESO');
   h += `<div class="sec-title">Gastos fijos mensuales <span class="num" style="color:var(--ink)">${fmt(totF)}</span></div><div class="card" style="padding:6px 14px">`;
-  h += S.fijos.map((f, i) => `<div class="check"><span class="t">${esc(f.n)}</span><input class="inp num" style="width:92px;padding:7px 8px;text-align:right;font-size:15px;height:auto" inputmode="decimal" value="${f.m}" onchange="S.fijos[${i}].m=+this.value||0;save();render()"><button class="x" onclick="S.fijos.splice(${i},1);save();render()">×</button></div>`).join('');
+  h += S.fijos.map((f, i) => {
+    const pagado = movsMes.some(m => m.desc.toLowerCase() === f.n.toLowerCase());
+    return `<div class="check" style="gap:8px"><span class="t" style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(f.n)}</span><input class="inp num" style="width:76px;padding:6px 7px;text-align:right;font-size:14px;height:auto" inputmode="decimal" value="${f.m}" onchange="S.fijos[${i}].m=+this.value||0;save();render()"><button class="btn sm ${pagado ? 'ghost' : 'sage'}" style="padding:6px 10px;font-size:12px" onclick="openQuickPay('GASTOS_FIJOS','${esc(f.n).replace(/'/g, "\\'")}',${+f.m || 0})">${pagado ? '✓ Pagado' : 'Pagar'}</button><button class="x" onclick="S.fijos.splice(${i},1);save();render()">×</button></div>`;
+  }).join('');
   h += `<div class="addrow"><input class="inp" id="nfN" placeholder="Nuevo gasto fijo"><input class="inp num" id="nfM" style="width:90px" inputmode="decimal" placeholder="Monto"><button class="btn sm" onclick="addFijo()">+</button></div></div>`;
   return h;
 }
-function setPct(c, v) { S.psto.pct[c] = Math.max(0, +v || 0); save(); render(); }
+function setPct(c, v) { S.psto.pct[c] = Math.max(0, Math.round((+v || 0) * 10) / 10); save(); render(); }
+function setMontoPsto(c, v) {
+  const m = Math.max(0, +v || 0);
+  if (!(S.psto.ingreso > 0)) S.psto.ingreso = m || 1000;
+  S.psto.pct[c] = Math.round((m / S.psto.ingreso) * 1000) / 10;
+  save(); render();
+}
+let quickPayDraft;
+function openQuickPay(cat, desc, monto) {
+  quickPayDraft = { cat, desc, monto: monto || '', cuenta: S.cuentas[0] || 'EFECTIVO', quien: S.mode === 'pareja' ? 'amb' : 'p1' };
+  drawQuickPay();
+}
+function drawQuickPay() {
+  const q = quickPayDraft;
+  openSheet(`<h3>💸 Registrar pago</h3>
+  <p class="muted" style="font-size:13px;margin-top:2px">Se guardará automáticamente en <b>Movimientos</b> (${esc(label(q.cat))}).</p>
+  <label class="field"><span>Monto (${esc(S.cur)})</span><input id="qpM" class="inp big num" inputmode="decimal" placeholder="0" value="${q.monto}"></label>
+  <label class="field"><span>Descripción</span><input id="qpD" class="inp" value="${esc(q.desc)}"></label>
+  <label class="field"><span>Medio de pago</span><select id="qpC" class="inp">${S.cuentas.map(c => `<option ${q.cuenta === c ? 'selected' : ''}>${esc(c)}</option>`).join('')}</select></label>
+  ${S.mode === 'pareja' ? `<div class="field"><span>¿De quién es?</span><div class="seg">${[['p1',S.names[0]],['p2',S.names[1]],['amb','🤝 Ambos']].map(([k, t]) => `<button class="${q.quien === k ? 'on' : ''}" onclick="quickPayDraft.monto=$('qpM').value;quickPayDraft.desc=$('qpD').value;quickPayDraft.cuenta=$('qpC').value;quickPayDraft.quien='${k}';drawQuickPay()">${esc(t)}</button>`).join('')}</div></div>` : ''}
+  <button class="btn sage" style="margin-top:16px" onclick="doQuickPay()">Confirmar pago y generar movimiento ✓</button>`);
+  setTimeout(() => $('qpM') && $('qpM').focus(), 220);
+}
+function doQuickPay() {
+  const monto = parseFloat(String($('qpM').value).replace(',', '.'));
+  if (!(monto > 0)) { toast('Ingresa un monto válido'); return; }
+  const t = today0(), fecha = curMonth === ym(t) ? ymd(t) : curMonth + '-01';
+  S.movs.push({ id: uid(), tipo: 'EGRESO', monto: Math.round(monto * 100) / 100, fecha, desc: $('qpD').value.trim() || label(quickPayDraft.cat), cuenta: $('qpC').value, cat: quickPayDraft.cat, quien: quickPayDraft.quien });
+  save(); closeSheet(); render(); toast('Pago registrado en Movimientos ✓');
+}
 function applyRule(r) {
   S.psto.pct = r === '503020' ? {GASTOS_FIJOS: 50, GASTOS_PERSONALES: 15, 'DIVERSIÓN': 10, 'EDUCACIÓN': 5, AHORRO: 10, INVERSION: 10}
     : {GASTOS_FIJOS: 60, GASTOS_PERSONALES: 10, 'DIVERSIÓN': 10, 'EDUCACIÓN': 5, AHORRO: 7, INVERSION: 8};
@@ -620,14 +656,16 @@ function vHistorial() {
 }
 function vCompras() {
   let h = backBtn() + `<div class="view-title">Lista de compras</div>`;
+  const totMarcados = S.compras.filter(c => c.ok).reduce((s, c) => s + (+c.m || 0), 0);
   for (const [lista, t] of [['mensual','Mercado mensual · abarrotes'],['semanal','Mercado semanal · comida']]) {
     const items = S.compras.filter(c => c.lista === lista), tot = items.reduce((s, c) => s + (+c.m || 0), 0), pend = items.filter(c => !c.ok).reduce((s, c) => s + (+c.m || 0), 0);
     h += `<div class="sec-title">${t} <span class="num" style="color:var(--ink)">${fmt(pend)} / ${fmt(tot)}</span></div><div class="card" style="padding:6px 14px">`;
-    h += items.map(c => `<label class="check ${c.ok ? 'done' : ''}"><input type="checkbox" ${c.ok ? 'checked' : ''} onchange="toggleItem('compras','${c.id}')"><span class="t">${esc(c.n)}</span><span class="num muted" style="font-size:13px">${fmt(c.m)}</span><button class="x" onclick="event.preventDefault();delItem('compras','${c.id}')">×</button></label>`).join('') || '<div class="empty" style="padding:14px">Lista vacía</div>';
+    h += items.map(c => `<div class="check ${c.ok ? 'done' : ''}" style="gap:8px"><input type="checkbox" ${c.ok ? 'checked' : ''} onchange="toggleItem('compras','${c.id}')"><span class="t">${esc(c.n)}</span><input class="inp num" style="width:74px;padding:6px 7px;text-align:right;font-size:14px;height:auto" inputmode="decimal" value="${c.m}" onchange="setCompraM('${c.id}',this.value)"><button class="x" onclick="delItem('compras','${c.id}')">×</button></div>`).join('') || '<div class="empty" style="padding:14px">Lista vacía</div>';
     h += `<div class="addrow"><input class="inp" id="cn_${lista}" placeholder="Producto"><input class="inp num" id="cm_${lista}" style="width:84px" inputmode="decimal" placeholder="S/"><button class="btn sm" onclick="addCompra('${lista}')">+</button></div></div>`;
   }
-  return h + `<button class="btn ghost" style="margin-top:14px" onclick="S.compras.forEach(c=>c.ok=false);save();render()">Desmarcar todo (nueva compra)</button>`;
+  return h + `<div class="stack" style="margin-top:14px"><button class="btn sage" onclick="openQuickPay('GASTOS_FIJOS','Compras de mercado',${totMarcados || S.compras.reduce((s,c)=>s+(+c.m||0),0)})">💸 Pagar ${totMarcados ? 'marcados (' + fmt(totMarcados) + ')' : 'lista'} y registrar gasto</button><button class="btn ghost" onclick="S.compras.forEach(c=>c.ok=false);save();render()">Desmarcar todo (nueva compra)</button></div>`;
 }
+function setCompraM(id, v) { const it = S.compras.find(x => x.id === id); if (it) { it.m = Math.max(0, +v || 0); save(); render(); } }
 function vTodos() {
   let h = backBtn() + `<div class="view-title">Pendientes</div><div class="card" style="padding:6px 14px">`;
   h += S.todos.map(t => `<label class="check ${t.ok ? 'done' : ''}"><input type="checkbox" ${t.ok ? 'checked' : ''} onchange="toggleItem('todos','${t.id}')"><span class="t">${esc(t.t)}</span><button class="x" onclick="event.preventDefault();delItem('todos','${t.id}')">×</button></label>`).join('') || '<div class="empty" style="padding:14px">Nada pendiente 🎉</div>';
