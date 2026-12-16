@@ -279,7 +279,8 @@ function defaultState() {
     split: '5050', pozoPct: 60,
     compras: [], todos: [],
     sueldo: {bruto: 6000, uit: 5300, afp: 11.55, grati: true},
-    fire: {gasto: 3500, ahorro: 1500, capital: 10000, rend: 7}
+    fire: {gasto: 3500, ahorro: 1500, capital: 10000, rend: 7},
+    gmail: {url: '', clave: '', dias: 30, auto: true, email: '', lastSync: ''}
   };
 }
 function load() {
@@ -398,7 +399,7 @@ function enterApp() {
   $('welcome').classList.add('hidden'); $('appRoot').classList.remove('hidden');
 }
 function go(v) {
-  if (isDemoMode() && ['sueldo', 'fire'].includes(v)) { openPaywall('Las calculadoras de Sueldo Neto y Libertad Financiera se desbloquean en la App Completa.'); return; }
+  if (isDemoMode() && ['sueldo', 'fire', 'gmail'].includes(v)) { openPaywall(v === 'gmail' ? 'La conexión automática con Gmail (BCP, Yape, Plin, BBVA, Interbank) está incluida en la App Completa.' : 'Las calculadoras de Sueldo Neto y Libertad Financiera se desbloquean en la App Completa.'); return; }
   view = v; window.scrollTo(0, 0);
   document.querySelectorAll('[data-nav]').forEach(b => b.classList.toggle('on', b.dataset.nav === v || (b.dataset.nav === 'mas' && !['inicio','movs','psto'].includes(v))));
   render();
@@ -408,7 +409,7 @@ function render() {
   $('modeChip').textContent = S.mode === 'pareja' ? '🤝 Pareja' : '👤 Personal';
   $('monthLabel').textContent = monthLabel(curMonth);
   $('monthNav').style.visibility = ['inicio','movs','psto','pareja'].includes(view) ? 'visible' : 'hidden';
-  const V = {inicio: vInicio, movs: vMovs, psto: vPsto, mas: vMas, metas: vMetas, tarjetas: vTarjetas, pareja: vPareja, compras: vCompras, todos: vTodos, sueldo: vSueldo, fire: vFire, ajustes: vAjustes, historial: vHistorial};
+  const V = {inicio: vInicio, movs: vMovs, psto: vPsto, mas: vMas, gmail: vGmail, metas: vMetas, tarjetas: vTarjetas, pareja: vPareja, compras: vCompras, todos: vTodos, sueldo: vSueldo, fire: vFire, ajustes: vAjustes, historial: vHistorial};
   $('main').innerHTML = (V[view] || vInicio)();
 }
 const backBtn = () => `<button class="back" onclick="go('mas')">‹ Más herramientas</button>`;
@@ -576,6 +577,7 @@ function addFijo() { const n = $('nfN').value.trim(), m = +$('nfM').value || 0; 
 
 function vMas() {
   const items = [
+    ['gmail','📩','Conectar Gmail', S.gmail?.url ? '🟢 Conectado · sincronizar pagos' : 'BCP, Yape, Plin, BBVA, Interbank'],
     ['metas','🎯','Metas de ahorro','Te dice en qué mes logras cada meta'],
     ['tarjetas','💳','Tarjetas','Qué tarjeta usar hoy y cuándo pagar'],
     ...(S.mode === 'pareja' ? [['pareja','🤝','Reparto en pareja','50/50, proporcional o pozo común']] : []),
@@ -589,6 +591,118 @@ function vMas() {
   return `<div class="view-title">Más herramientas</div><div class="menu">${items.map(([v, e, t, s]) => `<button onclick="go('${v}')"><span class="e">${e}</span><b>${t}</b><small>${s}</small></button>`).join('')}</div>
   <div class="card" style="margin-top:16px;text-align:center"><div style="font-size:13px" class="muted">¿Quieres que tus gastos se registren solos desde tu Gmail (Yape, Plin, BCP, BBVA, Interbank)?</div><button class="btn sage" style="margin-top:12px" onclick="openBuy()">Ver Pack completo · S/ ${CONFIG.precio.toFixed(2)}</button></div>`;
 }
+function vGmail() {
+  const g = S.gmail || (S.gmail = {url: '', clave: '', dias: 30, auto: true, email: '', lastSync: ''});
+  const ok = !!g.url;
+  return backBtn() + `<div class="view-title">Conectar Gmail</div>
+  <div class="card" style="background:${ok ? 'var(--sageSoft)' : 'var(--subtle)'};border-color:${ok ? '#C5DDD4' : 'var(--border)'}">
+    <div style="display:flex;align-items:center;gap:10px"><span style="font-size:22px">${ok ? '🟢' : '📩'}</span>
+      <div style="flex:1"><b style="font-size:14.5px">${ok ? 'Gmail conectado' : 'Conecta tus pagos de bancos'}</b>
+      <div class="muted" style="font-size:12.5px">${ok ? (esc(g.email || 'Listo para sincronizar') + (g.lastSync ? ' · Última sync: ' + esc(g.lastSync) : '')) : 'Lee automáticamente correos de Yape, Plin, BCP, BBVA, Interbank y Scotiabank.'}</div></div></div>
+  </div>
+  <div class="card" style="margin-top:10px">
+    <label class="field" style="margin-top:0"><span>URL de tu Conector de Gmail (Google Apps Script)</span>
+      <input id="gmUrl" class="inp" placeholder="https://script.google.com/macros/s/.../exec" value="${esc(g.url)}" onchange="S.gmail.url=this.value.trim();save()"></label>
+    <div class="row2">
+      <label class="field"><span>Revisar últimos</span>
+        <select id="gmDias" class="inp" onchange="S.gmail.dias=+this.value||30;save()">
+          ${[7, 15, 30, 60, 90].map(d => `<option value="${d}" ${g.dias == d ? 'selected' : ''}>${d} días</option>`).join('')}
+        </select></label>
+      <label class="field"><span>Clave (opcional)</span>
+        <input id="gmClave" class="inp" placeholder="Vacío si no pusiste" value="${esc(g.clave || '')}" onchange="S.gmail.clave=this.value.trim();save()"></label>
+    </div>
+    <label class="check" style="margin-top:8px"><input type="checkbox" ${g.auto !== false ? 'checked' : ''} onchange="S.gmail.auto=this.checked;save()"><span class="t">Sincronizar automáticamente al abrir la app</span></label>
+    <div class="stack" style="margin-top:12px">
+      <button class="btn sage" id="btnSyncGm" onclick="syncGmail(false)">🔄 Sincronizar pagos de Gmail ahora</button>
+      <button class="btn ghost" onclick="pingGmail()">🧪 Probar conexión</button>
+    </div>
+  </div>
+  <div class="sec-title">Cómo activarlo en 1 minuto (100% gratis)</div>
+  <div class="card" style="font-size:13px">
+    <ol style="margin:0 0 12px 18px;line-height:1.8">
+      <li>Toca <b>Copiar código del conector</b> abajo.</li>
+      <li>Abre <b>script.google.com</b> → <b>Nuevo proyecto</b>, borra todo y pega el código → <b>Guardar</b>.</li>
+      <li>Clic en <b>Implementar → Nueva implementación → Aplicación web</b> (Ejecutar como: <b>Yo</b>, Acceso: <b>Cualquier usuario</b>) y acepta el permiso de Gmail.</li>
+      <li>Copia la URL que termina en <code>/exec</code> y pégala arriba. ¡Listo!</li>
+    </ol>
+    <div class="stack">
+      <button class="btn" onclick="copyConnectorCode()">📋 Copiar código del conector (Apps Script)</button>
+      <a href="https://script.google.com/home/start" target="_blank" rel="noopener" class="btn ghost" style="text-decoration:none">🚀 Abrir script.google.com ↗</a>
+    </div>
+  </div>`;
+}
+function fetchGmailAPI(url) {
+  return fetch(url).then(r => r.json()).catch(() => new Promise((resolve, reject) => {
+    const cb = '_gm_' + Math.random().toString(36).slice(2, 8);
+    const s = document.createElement('script');
+    const timer = setTimeout(() => { cleanup(); reject(new Error('Tiempo de espera agotado')); }, 15000);
+    function cleanup() { clearTimeout(timer); delete window[cb]; s.remove(); }
+    window[cb] = data => { cleanup(); resolve(data); };
+    s.onerror = () => { cleanup(); reject(new Error('No se pudo conectar')); };
+    s.src = url + (url.includes('?') ? '&' : '?') + 'callback=' + cb;
+    document.body.appendChild(s);
+  }));
+}
+function buildGmailUrl(action) {
+  const g = S.gmail || {};
+  const base = ($('gmUrl')?.value ?? g.url ?? '').trim();
+  if (!base || !base.startsWith('http')) return '';
+  g.url = base;
+  if ($('gmDias')) g.dias = +$('gmDias').value || 30;
+  if ($('gmClave')) g.clave = $('gmClave').value.trim();
+  save();
+  const q = new URLSearchParams({ action, dias: String(g.dias || 30) });
+  if (g.clave) q.set('clave', g.clave);
+  return base + (base.includes('?') ? '&' : '?') + q.toString();
+}
+async function pingGmail() {
+  const u = buildGmailUrl('ping');
+  if (!u) { toast('Pega primero tu URL de Apps Script'); return; }
+  toast('Probando conexión…');
+  try {
+    const r = await fetchGmailAPI(u);
+    if (!r || !r.ok) { alert('Error: ' + (r?.error || 'Respuesta inválida')); return; }
+    S.gmail.email = r.email || 'Gmail conectado'; save(); render();
+    toast('✅ Conectado: ' + S.gmail.email);
+  } catch (e) { alert('No se pudo conectar. Verifica que la implementación sea "Cualquier usuario" y termine en /exec.'); }
+}
+async function syncGmail(silent) {
+  const u = buildGmailUrl('sync');
+  if (!u) { if (!silent) toast('Pega primero tu URL de Apps Script'); return; }
+  const btn = $('btnSyncGm'); if (btn) { btn.disabled = true; btn.textContent = '⏳ Leyendo correos de bancos…'; }
+  try {
+    const r = await fetchGmailAPI(u);
+    if (!r || !r.ok) throw new Error(r?.error || 'Error al leer Gmail');
+    const ids = new Set(S.movs.map(m => m.id)); let added = 0;
+    for (const m of (r.movs || [])) {
+      if (!m || !m.id || ids.has(m.id)) continue;
+      ids.add(m.id);
+      if (m.cuenta && !S.cuentas.includes(m.cuenta)) S.cuentas.push(m.cuenta);
+      S.movs.push(m); added++;
+    }
+    S.gmail.email = r.email || S.gmail.email;
+    const now = new Date();
+    S.gmail.lastSync = pad(now.getHours()) + ':' + pad(now.getMinutes());
+    if (added > 0) S.demo = false;
+    save(); if (!silent || added > 0) render();
+    if (!silent || added > 0) toast(added ? `✅ ${added} pago${added === 1 ? '' : 's'} nuevo${added === 1 ? '' : 's'} desde Gmail` : 'Gmail al día (sin pagos nuevos)');
+  } catch (e) {
+    if (!silent) alert('No se pudo sincronizar con Gmail: ' + e.message);
+  } finally {
+    if (btn) { btn.disabled = false; btn.textContent = '🔄 Sincronizar pagos de Gmail ahora'; }
+  }
+}
+async function copyConnectorCode() {
+  try {
+    const txt = await fetch('Conector_Gmail_App.gs').then(r => { if (!r.ok) throw 0; return r.text(); });
+    await navigator.clipboard.writeText(txt);
+    toast('Código copiado ✓ Pégalo en script.google.com');
+  } catch {
+    window.open('Conector_Gmail_App.gs', '_blank');
+    toast('Abriendo código del conector…');
+  }
+}
+
 function vMetas() {
   let h = backBtn() + `<div class="view-title">Metas de ahorro</div>`;
   if (!S.metas.length) h += `<div class="card"><div class="empty"><div class="e">🎯</div>Convierte tus "algún día" en una fecha concreta.</div></div>`;
@@ -964,7 +1078,7 @@ function tryUnlock() {
     loadDemo('pareja');
   } else if (isUnlocked()) {
     if (qs.get('demo') === '1') { loadDemo('pareja'); }
-    else if (S.onboarded && !S.demo) { enterApp(); go(qs.get('v') || 'inicio'); }
+    else if (S.onboarded && !S.demo) { enterApp(); go(qs.get('v') || 'inicio'); if (S.gmail?.url && S.gmail?.auto !== false) setTimeout(() => syncGmail(true), 900); }
     else { showOnboard(); }
     if (qs.get('add') === '1' && S.onboarded) setTimeout(openMov, 300);
   } else {
