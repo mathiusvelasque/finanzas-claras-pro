@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FAF9F7">
+<meta name="robots" content="noindex, nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Finanzas Claras">
+<title>Finanzas Claras Pro — Personal y Pareja</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FAF9F7;--card:#fff;--subtle:#F3F1EC;--border:#E6E2DA;--ink:#1C1F24;--muted:#666D77;
+  --sage:#2E6F5E;--sageSoft:#E6F0EC;--clay:#B86B52;--claySoft:#F6EAE5;--sand:#9C8253;--sandSoft:#F5EFE3;
+  --r:20px;--safe-b:env(safe-area-inset-bottom,0px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Plus Jakarta Sans',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;line-height:1.5;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;touch-action:manipulation}
+input{font-size:16px}
+.serif{font-family:'DM Serif Display',Georgia,serif;font-style:italic;font-weight:400}
+.num{font-variant-numeric:tabular-nums}
+.muted{color:var(--muted)}
+.hidden{display:none!important}
+.wrap{max-width:740px;margin:0 auto;padding:0 18px}
+
+/* header */
+header{position:sticky;top:0;z-index:20;background:rgba(250,249,247,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+.h-in{height:58px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.brand{display:flex;align-items:center;gap:8px;font-weight:800;font-size:14px;letter-spacing:-.01em}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--sage)}
+.h-btns{display:flex;gap:8px;align-items:center}
+.pill-btn{padding:8px 14px;border-radius:999px;font-size:12.5px;font-weight:800;display:inline-flex;align-items:center;gap:6px;transition:transform .12s}
+.pill-btn:active{transform:scale(.97)}
+.pill-btn.ghost{background:#fff;border:1px solid var(--border);color:var(--ink)}
+.pill-btn.sage{background:var(--sage);color:#fff}
+
+/* sections */
+main{padding:36px 0 calc(90px + var(--safe-b))}
+section+section{margin-top:44px}
+.badge{display:inline-flex;align-items:center;gap:6px;padding:6px 13px;border-radius:999px;background:var(--subtle);border:1px solid var(--border);font-size:11.5px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.badge .g{color:var(--sage)}
+h1{font-size:clamp(30px,7vw,46px);line-height:1.1;font-weight:800;letter-spacing:-.03em;margin:16px 0 14px}
+h2{font-size:clamp(22px,5vw,30px);line-height:1.18;font-weight:800;letter-spacing:-.02em}
+.lead{font-size:15.5px;color:var(--muted);max-width:540px;margin:0 auto}
+.center{text-align:center}
+
+.cta-row{display:flex;flex-direction:column;gap:10px;margin:24px auto 0;max-width:420px}
+@media(min-width:560px){.cta-row{flex-direction:row;max-width:520px}.cta-row>*{flex:1}}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:15px 18px;border-radius:16px;font-weight:800;font-size:15px;background:var(--ink);color:#fff;transition:transform .12s}
+.btn:active{transform:scale(.99)}
+.btn.sage{background:var(--sage)}
+.btn.ghost{background:#fff;color:var(--ink);border:1.5px solid var(--border)}
+.btn.soft{background:var(--sageSoft);color:var(--sage)}
+.checks{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 18px;margin-top:16px;font-size:12.5px;color:var(--muted);font-weight:600}
+
+/* cards */
+.grid3{display:grid;gap:12px;margin-top:18px}
+@media(min-width:620px){.grid3{grid-template-columns:repeat(3,1fr)}}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:18px}
+.mini-tag{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.chip{display:inline-block;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:800;background:var(--sageSoft);color:var(--sage)}
+.row-s{display:flex;justify-content:space-between;align-items:center;font-size:13px;margin-top:6px}
+.blocks{display:grid;grid-template-columns:repeat(10,1fr);gap:3px;margin:10px 0 8px}
+.blocks i{height:9px;border-radius:2px;background:var(--subtle);display:block}
+.blocks i.on{background:var(--sage)}
+
+.price-box{background:#fff;border:1.5px solid var(--border);border-radius:26px;padding:28px 20px;text-align:center;box-shadow:0 12px 32px rgba(28,31,36,.05)}
+.price-big{font-size:48px;font-weight:800;letter-spacing:-.04em;line-height:1.05;margin:4px 0}
+.list{display:grid;gap:10px;margin-top:18px}
+.item{background:#fff;border:1px solid var(--border);border-radius:18px;padding:16px;display:flex;gap:13px;align-items:flex-start}
+.item .n{width:34px;height:34px;border-radius:11px;background:var(--sageSoft);color:var(--sage);font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.item b{display:block;font-size:14.5px}
+.item p{font-size:13px;color:var(--muted);margin-top:2px}
+
+.unlocked-bar{background:var(--sageSoft);border:1px solid #C5DDD4;border-radius:18px;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:22px;flex-wrap:wrap}
+
+/* modal checkout */
+.overlay{position:fixed;inset:0;z-index:50;background:rgba(28,31,36,.52);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:flex;align-items:flex-end;justify-content:center;opacity:0;pointer-events:none;transition:opacity .2s}
+.overlay.open{opacity:1;pointer-events:auto}
+.modal{width:100%;max-width:480px;max-height:94dvh;overflow:auto;background:#fff;border-radius:26px 26px 0 0;padding:0 0 calc(22px + var(--safe-b));transform:translateY(100%);transition:transform .24s cubic-bezier(.2,.8,.2,1)}
+@media(min-width:560px){.overlay{align-items:center;padding:16px}.modal{border-radius:26px;padding-bottom:22px}}
+.overlay.open .modal{transform:none}
+.m-head{padding:16px 20px;background:var(--bg);border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center}
+.m-body{padding:20px}
+.field{display:block;margin-top:12px}
+.field span{display:block;font-size:12px;font-weight:700;color:var(--muted);margin-bottom:5px}
+.inp{width:100%;padding:12px 14px;border-radius:13px;border:1px solid var(--border);background:#fff;outline:none}
+.inp:focus{border-color:var(--sage);box-shadow:0 0 0 3px var(--sageSoft)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pay-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:12px}
+.pay-tab{padding:10px 6px;border-radius:12px;border:1.5px solid var(--border);font-size:12.5px;font-weight:800;color:var(--muted);background:#fff}
+.pay-tab.on{border-color:var(--sage);background:var(--sageSoft);color:var(--sage)}
+.code-box{background:var(--bg);border:1px dashed var(--sage);border-radius:14px;padding:12px;text-align:center;margin:14px 0}
+.code-box b{font-size:18px;letter-spacing:.08em;color:var(--sage)}
+
+.sticky-mob{position:fixed;left:0;right:0;bottom:0;z-index:25;background:rgba(255,255,255,.95);backdrop-filter:blur(12px);border-top:1px solid var(--border);padding:10px 14px calc(10px + var(--safe-b));display:flex;gap:8px}
+@media(min-width:620px){.sticky-mob{display:none}}
+.sticky-mob .btn{padding:12px;font-size:13.5px;border-radius:13px}
+.toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%) translateY(16px);background:var(--ink);color:#fff;padding:10px 16px;border-radius:12px;font-size:13px;font-weight:700;opacity:0;transition:all .22s;z-index:70;pointer-events:none}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+
+<script>
+/* =========================================================================
+   CONFIGURACIÓN DEL PRODUCTO (edita aquí tu link real de Culqi cuando quieras)
+   - Si dejas culqiLink vacío (''), la pasarela funciona 100% en Modo Prueba
+     interactivo (Tarjeta / Yape / Plin) y desbloquea la app al instante.
+   - Si pegas tu link real de Culqi Express (ej: 'https://express.culqi.com/pago/XXXX'),
+     el botón abrirá Culqi real y en Culqi configuras la URL de retorno a:
+     https://mathiusvelasque.github.io/finanzas-claras-pro/app.html?key=FINANZAS-PRO
+   ========================================================================= */
+const PRODUCT = {
+  nombre: 'Finanzas Claras Pro (Personal + Pareja)',
+  precio: 39.90,
+  precioAntes: 79.90,
+  culqiLink: '', // <- Pega aquí tu link real de Culqi Express cuando pases a cobros reales
+  accessCode: 'FINANZAS-PRO'
+};
+</script>
+
+<header>
+  <div class="wrap h-in">
+    <div class="brand"><span class="dot"></span>finanzas claras <span class="chip">Pro</span></div>
+    <div class="h-btns">
+      <a href="app.html?demo=1" class="pill-btn ghost">👀 Demo</a>
+      <button onclick="openCheckout()" class="pill-btn sage">Comprar · <span class="js-price">S/ 39.90</span></button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <!-- Banner si ya compró antes en este dispositivo -->
+    <div id="alreadyUnlocked" class="unlocked-bar hidden">
+      <div style="font-size:13.5px"><b>✅ Ya tienes Finanzas Claras Pro desbloqueado</b><br><span class="muted">Abre tu app o instálala en tu celular.</span></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="pill-btn ghost" onclick="triggerInstall()">📲 Instalar App</button>
+        <a href="app.html" class="pill-btn sage">Abrir App →</a>
+      </div>
+    </div>
+
+    <!-- HERO -->
+    <section class="center">
+      <div class="badge">App Instalable · Personal + Pareja · <span class="g">Pago único</span></div>
+      <h1>Tu dinero ordenado en una sola app — solo o en <span class="serif" style="color:var(--sage)">pareja.</span></h1>
+      <p class="lead">Gastos, presupuesto, metas con fecha, simulador de tarjetas y reparto en pareja (50/50, proporcional o pozo común). Prueba el demo gratis y desbloquea la app instalable al instante.</p>
+
+      <div class="cta-row">
+        <a href="app.html?demo=1" class="btn ghost">👀 Probar Demo Gratis</a>
+        <button onclick="openCheckout()" class="btn sage">🔓 Obtener App Completa · <span class="js-price">S/ 39.90</span></button>
+      </div>
+
+      <div class="checks">
+        <span>✓ Se instala como app en Android y iPhone</span>
+        <span>✓ Funciona sin internet</span>
+        <span>✓ Compatible con tus Excels (CSV)</span>
+      </div>
+    </section>
+
+    <!-- 3 TARJETAS DE VISTA PREVIA -->
+    <section>
+      <div class="center">
+        <div class="mini-tag">Todo en 2 minutos al día</div>
+        <h2 style="margin-top:4px">Claridad real, <span class="serif" style="color:var(--sage)">sin ruido.</span></h2>
+      </div>
+      <div class="grid3">
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center"><span class="mini-tag">Resumen</span><span class="chip">+18% ahorro</span></div>
+          <div style="margin-top:10px">
+            <div class="row-s"><span class="muted">Ingresos</span><b class="num">S/ 7,700</b></div>
+            <div class="row-s"><span class="muted">Gastos</span><b class="num" style="color:var(--clay)">S/ 2,085</b></div>
+            <div class="row-s"><span class="muted">Libre</span><b class="num" style="color:var(--sage)">S/ 4,815</b></div>
+          </div>
+          <p class="muted" style="font-size:12px;margin-top:12px;padding-top:10px;border-top:1px solid var(--border)">Ves cuánto entra, cuánto sale y cuánto queda libre al instante.</p>
+        </div>
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center"><span class="mini-tag">Metas con fecha</span><b class="num" style="font-size:13px">60%</b></div>
+          <div style="font-weight:800;font-size:13.5px;margin-top:10px">✈️ Viaje sin deudas</div>
+          <div class="blocks"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i></div>
+          <div style="font-size:12px;font-weight:700;color:var(--sage)">La logras en marzo 2027</div>
+          <p class="muted" style="font-size:12px;margin-top:10px;padding-top:10px;border-top:1px solid var(--border)">Convierte tus “algún día” en un mes exacto.</p>
+        </div>
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center"><span class="mini-tag">Tarjetas</span><span class="chip">52 días</span></div>
+          <div style="margin-top:10px">
+            <div style="font-size:11px;font-weight:800;color:var(--sage);text-transform:uppercase">Mejor tarjeta hoy</div>
+            <div style="font-size:16px;font-weight:800;margin-top:2px">TC BCP</div>
+            <div class="muted" style="font-size:12px">Corte día 10 · Pago día 5</div>
+          </div>
+          <p class="muted" style="font-size:12px;margin-top:10px;padding-top:10px;border-top:1px solid var(--border)">Te dice qué tarjeta usar hoy para financiarte sin intereses.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- BLOQUE DE PRECIO -->
+    <section class="price-box">
+      <span class="chip">Acceso inmediato · Sin mensualidades</span>
+      <div class="muted" style="text-decoration:line-through;font-size:13px;margin-top:10px">Antes <span class="js-before">S/ 79.90</span></div>
+      <div class="price-big num js-price">S/ 39.90</div>
+      <div class="muted" style="font-size:13px">Pago único · Descarga directa a tu celular al instante</div>
+      <div style="max-width:380px;margin:18px auto 0;display:grid;gap:10px">
+        <button onclick="openCheckout()" class="btn sage">🔓 Desbloquear App Completa · <span class="js-price">S/ 39.90</span></button>
+        <a href="app.html?demo=1" class="btn ghost">👀 Probar Demo interactivo primero</a>
+      </div>
+      <div class="checks" style="margin-top:14px">
+        <span>🔒 Pago seguro</span>
+        <span>💳 Tarjeta, Yape y Plin</span>
+        <span>📲 Botón de instalación inmediata</span>
+      </div>
+    </section>
+
+    <!-- QUÉ INCLUYE -->
+    <section>
+      <div class="center">
+        <h2>Todo lo que desbloqueas <span class="serif" style="color:var(--sage)">al pagar.</span></h2>
+      </div>
+      <div class="list">
+        <div class="item"><span class="n">01</span><div><b>Modo Personal + Modo Pareja en una sola app</b><p>Cambia entre control individual o compartido con reparto automático 50/50, proporcional al sueldo o pozo común.</p></div></div>
+        <div class="item"><span class="n">02</span><div><b>Presupuesto real + Lista de gastos fijos</b><p>Regla 50/30/20 o porcentajes personalizados con alertas visuales por categoría.</p></div></div>
+        <div class="item"><span class="n">03</span><div><b>Simulador de tarjetas, Sueldo Neto y Libertad Financiera</b><p>Todas las calculadoras de tus Excels (días sin intereses, 5ta categoría + AFP, meta FIRE) directo en tu celular.</p></div></div>
+        <div class="item"><span class="n">04</span><div><b>Compatible con Excel y Google Sheets + Instalable offline</b><p>Importa y exporta tu hoja BD en CSV, guarda copias de seguridad e instálala con 1 toque en tu pantalla de inicio.</p></div></div>
+      </div>
+    </section>
+
+    <section class="center" style="margin-top:36px">
+      <p class="muted" style="font-size:13px">¿Ya compraste antes? <a href="app.html" style="color:var(--sage);font-weight:800;text-decoration:underline">Ingresar con mi código de acceso →</a></p>
+    </section>
+  </div>
+</main>
+
+<!-- BARRA INFERIOR MÓVIL -->
+<div class="sticky-mob">
+  <a href="app.html?demo=1" class="btn ghost" style="flex:1">👀 Demo</a>
+  <button onclick="openCheckout()" class="btn sage" style="flex:1.5">🔓 Comprar · <span class="js-price">S/ 39.90</span></button>
+</div>
+
+<!-- MODAL CHECKOUT 100% FUNCIONAL -->
+<div class="overlay" id="overlay" onclick="if(event.target===this)closeCheckout()">
+  <div class="modal">
+    <div class="m-head">
+      <div>
+        <div style="font-weight:800;font-size:14.5px">🔒 Checkout Seguro</div>
+        <div class="muted" style="font-size:12px" id="mProd"></div>
+      </div>
+      <button onclick="closeCheckout()" style="width:32px;height:32px;border-radius:50%;font-weight:800;color:var(--muted)">✕</button>
+    </div>
+
+    <!-- PASO 1: DATOS + MÉTODO DE PAGO -->
+    <form class="m-body" id="step1" onsubmit="processPayment(event)">
+      <div style="background:var(--sageSoft);border-radius:14px;padding:12px 14px;display:flex;justify-content:space-between;align-items:center">
+        <span style="font-size:13px;font-weight:700">Acceso de por vida (App completa)</span>
+        <b class="num js-price" style="font-size:18px;color:var(--sage)">S/ 39.90</b>
+      </div>
+
+      <label class="field"><span>Tu nombre *</span><input id="cName" class="inp" required placeholder="Ej. Andrea Torres"></label>
+      <label class="field"><span>Tu correo (para tu comprobante y acceso) *</span><input id="cEmail" type="email" class="inp" required placeholder="tucorreo@gmail.com"></label>
+
+      <div id="payMethodsBox">
+        <div class="field"><span>Método de pago</span></div>
+        <div class="pay-tabs">
+          <button type="button" class="pay-tab on" data-pm="card" onclick="setPM('card')">💳 Tarjeta</button>
+          <button type="button" class="pay-tab" data-pm="yape" onclick="setPM('yape')">📱 Yape</button>
+          <button type="button" class="pay-tab" data-pm="plin" onclick="setPM('plin')">⚡ Plin</button>
+        </div>
+
+        <div id="pm-card" style="margin-top:10px">
+          <label class="field" style="margin-top:8px"><span>Número de tarjeta (modo prueba)</span><input id="cNum" class="inp num" inputmode="numeric" placeholder="4111 1111 1111 1111" value="4111 1111 1111 1111"></label>
+          <div class="row2">
+            <label class="field"><span>Vencimiento</span><input id="cExp" class="inp num" placeholder="12/29" value="12/29"></label>
+            <label class="field"><span>CVV</span><input id="cCvv" class="inp num" placeholder="123" value="123"></label>
+          </div>
+        </div>
+
+        <div id="pm-yape" class="hidden" style="margin-top:10px">
+          <label class="field" style="margin-top:8px"><span>Número de celular Yape</span><input id="cYape" class="inp num" inputmode="tel" placeholder="999 999 999"></label>
+          <label class="field"><span>Código de aprobación Yape (6 dígitos)</span><input id="cYapeCod" class="inp num" inputmode="numeric" placeholder="123456"></label>
+        </div>
+
+        <div id="pm-plin" class="hidden" style="margin-top:10px">
+          <label class="field" style="margin-top:8px"><span>Número de celular Plin</span><input id="cPlin" class="inp num" inputmode="tel" placeholder="999 999 999"></label>
+        </div>
+      </div>
+
+      <div id="testNotice" style="margin-top:12px;padding:10px 12px;border-radius:12px;background:var(--sandSoft);font-size:12px;color:var(--ink)">
+        🧪 <b>Modo prueba activo:</b> al pagar se simula la aprobación al instante y te entrega la App Completa para probar todo el flujo.
+      </div>
+
+      <button type="submit" id="btnPay" class="btn sage" style="margin-top:16px">Pagar <span class="js-price">S/ 39.90</span> y desbloquear →</button>
+    </form>
+
+    <!-- PASO 2: PAGO APROBADO + DESCARGA / INSTALACIÓN DE LA APP -->
+    <div class="m-body hidden" id="step2" style="text-align:center">
+      <div style="font-size:44px;line-height:1">🎉</div>
+      <h3 style="font-size:22px;font-weight:800;margin-top:8px">¡Pago confirmado!</h3>
+      <p class="muted" style="font-size:13.5px;margin-top:4px" id="okSub">Ya tienes acceso total a Finanzas Claras Pro.</p>
+
+      <div class="code-box">
+        <div class="muted" style="font-size:11.5px;font-weight:700">TU CÓDIGO DE ACCESO (guárdalo por si cambias de celular)</div>
+        <b id="okCode">FINANZAS-PRO</b>
+      </div>
+
+      <div style="display:grid;gap:10px;margin-top:14px">
+        <button type="button" class="btn sage" onclick="triggerInstall()">📲 Descargar / Instalar App en mi celular</button>
+        <a id="directAppLink" href="app.html" class="btn">🚀 Abrir App Completa ahora →</a>
+        <button type="button" class="btn ghost" onclick="copyAccessLink()">🔗 Copiar link directo de mi App</button>
+      </div>
+
+      <div id="iosHelp" class="hidden" style="margin-top:14px;padding:14px;border-radius:14px;background:var(--bg);border:1px solid var(--border);text-align:left;font-size:13px">
+        <b>📲 Cómo instalar en tu celular:</b>
+        <ol style="margin:6px 0 0 18px;line-height:1.8" id="installSteps"></ol>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const LIC_KEY = 'fc_pro_license_v1';
+let pm = 'card', deferredPrompt = null;
+
+function fmtPrice(n) { return 'S/ ' + Number(n).toFixed(2); }
+document.querySelectorAll('.js-price').forEach(e => e.textContent = fmtPrice(PRODUCT.precio));
+document.querySelectorAll('.js-before').forEach(e => e.textContent = fmtPrice(PRODUCT.precioAntes));
+document.getElementById('mProd').textContent = PRODUCT.nombre;
+
+function isRealCulqi() { return PRODUCT.culqiLink && PRODUCT.culqiLink.startsWith('http'); }
+if (isRealCulqi()) {
+  document.getElementById('payMethodsBox').classList.add('hidden');
+  document.getElementById('testNotice').innerHTML = '🔒 Serás redirigido a la pasarela oficial de <b>Culqi Express</b> (Tarjeta, Yape o Plin).';
+}
+
+function getLicense() { try { return JSON.parse(localStorage.getItem(LIC_KEY) || 'null'); } catch { return null; } }
+if (getLicense()?.unlocked) document.getElementById('alreadyUnlocked').classList.remove('hidden');
+
+function toast(m) { const t = document.getElementById('toast'); t.textContent = m; t.classList.add('show'); clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove('show'), 2200); }
+
+function openCheckout() {
+  document.getElementById('step1').classList.remove('hidden');
+  document.getElementById('step2').classList.add('hidden');
+  document.getElementById('overlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeCheckout() {
+  document.getElementById('overlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+function setPM(m) {
+  pm = m;
+  document.querySelectorAll('.pay-tab').forEach(b => b.classList.toggle('on', b.dataset.pm === m));
+  ['card', 'yape', 'plin'].forEach(k => document.getElementById('pm-' + k).classList.toggle('hidden', k !== m));
+}
+function processPayment(e) {
+  e.preventDefault();
+  const name = document.getElementById('cName').value.trim();
+  const email = document.getElementById('cEmail').value.trim();
+  if (isRealCulqi()) {
+    window.open(PRODUCT.culqiLink, '_blank', 'noopener,noreferrer');
+    toast('Abriendo pasarela segura de Culqi…');
+    return;
+  }
+  const btn = document.getElementById('btnPay');
+  btn.disabled = true;
+  btn.textContent = 'Procesando pago…';
+  setTimeout(() => {
+    const lic = { unlocked: true, name, email, method: pm, code: PRODUCT.accessCode, at: new Date().toISOString() };
+    localStorage.setItem(LIC_KEY, JSON.stringify(lic));
+    document.getElementById('okSub').textContent = `¡Gracias, ${name}! Ya desbloqueaste la App Completa para ${email}.`;
+    document.getElementById('okCode').textContent = PRODUCT.accessCode;
+    document.getElementById('directAppLink').href = 'app.html?key=' + encodeURIComponent(PRODUCT.accessCode);
+    document.getElementById('step1').classList.add('hidden');
+    document.getElementById('step2').classList.remove('hidden');
+    document.getElementById('alreadyUnlocked').classList.remove('hidden');
+    btn.disabled = false;
+    btn.innerHTML = 'Pagar <span class="js-price">' + fmtPrice(PRODUCT.precio) + '</span> y desbloquear →';
+  }, 850);
+}
+
+function copyAccessLink() {
+  const url = new URL('app.html?key=' + encodeURIComponent(PRODUCT.accessCode), location.href).href;
+  navigator.clipboard?.writeText(url).then(() => toast('Link directo copiado ✓')).catch(() => prompt('Copia tu link directo:', url));
+}
+
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferredPrompt = e; });
+function triggerInstall() {
+  if (deferredPrompt) {
+    deferredPrompt.prompt();
+    deferredPrompt.userChoice.then(r => {
+      if (r.outcome === 'accepted') toast('¡App instalándose en tu celular! 📲');
+      deferredPrompt = null;
+    });
+    return;
+  }
+  const ios = /iphone|ipad|ipod/i.test(navigator.userAgent);
+  const steps = document.getElementById('installSteps');
+  steps.innerHTML = ios
+    ? '<li>Abre esta página en <b>Safari</b>.</li><li>Toca el botón <b>Compartir</b> (cuadrado con flecha ↑).</li><li>Toca <b>"Agregar a pantalla de inicio"</b> → <b>Agregar</b>.</li>'
+    : '<li>Abre el link en <b>Chrome</b> (o toca <b>Abrir App Completa</b>).</li><li>Toca el menú <b>⋮</b> arriba a la derecha.</li><li>Elige <b>"Instalar aplicación"</b> o <b>"Agregar a pantalla principal"</b>.</li>';
+  document.getElementById('iosHelp').classList.remove('hidden');
+  document.getElementById('iosHelp').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+if (new URLSearchParams(location.search).get('buy') === '1') openCheckout();
+if ('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('sw.js').catch(() => {});
+</script>
+</body>
+</html>
