@@ -909,8 +909,10 @@ function showWelcome() {
   <p class="muted" style="font-size:12px;text-align:center;margin-top:16px">🔒 Tus datos se quedan en tu teléfono · Funciona sin internet</p>`;
 }
 function showOnboard() {
+  $('appRoot').classList.add('hidden');
   const w = $('welcome');
-  w.innerHTML = `<button class="back" onclick="showWelcome()">‹ Volver</button>
+  w.classList.remove('hidden');
+  w.innerHTML = `<button class="back" onclick="${isUnlocked() ? "loadDemo('pareja');S.demo=false;save();render()" : "showWelcome()"}">‹ ${isUnlocked() ? 'Entrar con datos de ejemplo' : 'Volver'}</button>
   <h1 style="font-size:26px;margin-top:8px">¿Cómo vas a usar la app?</h1>
   <div class="stack" style="margin-top:16px">
     <button class="mode-card ${obMode === 'personal' ? 'on' : ''}" onclick="obMode='personal';showOnboard()"><span class="e">👤</span><div><b>Personal</b><small>Controlo solo mis finanzas.</small></div></button>
@@ -958,12 +960,13 @@ function tryUnlock() {
     toast('¡Acceso Pro activado! 🎉');
   }
   S = load(); curMonth = ym(new Date());
-  if (isUnlocked()) {
-    if (S.onboarded && !S.demo) { enterApp(); go(qs.get('v') || 'inicio'); }
-    else showOnboard();
-    if (qs.get('add') === '1' && S.onboarded) setTimeout(openMov, 300);
-  } else if (qs.get('demo') === '1') {
+  if (qs.get('demo') === '1' && !isUnlocked()) {
     loadDemo('pareja');
+  } else if (isUnlocked()) {
+    if (qs.get('demo') === '1') { loadDemo('pareja'); }
+    else if (S.onboarded && !S.demo) { enterApp(); go(qs.get('v') || 'inicio'); }
+    else { showOnboard(); }
+    if (qs.get('add') === '1' && S.onboarded) setTimeout(openMov, 300);
   } else {
     showGate();
   }
