@@ -1,0 +1,385 @@
+<!DOCTYPE html><html lang="es" class="dark" data-astro-cid-mc75ipjp><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"><meta name="robots" content="noindex, nofollow"><meta name="theme-color" content="#0B0E14"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Pareja V2"><title>Finanzas en Pareja V2 — App Unisex · Data Academy</title><script src="https://cdn.tailwindcss.com"></script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"><script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'] },
+          colors: {
+            un: {
+              bg: '#0B0E14',
+              card: '#131722',
+              card2: '#191F2E',
+              ink: '#F8FAFC',
+              muted: '#94A3B8',
+              teal: '#2DD4BF',
+              tealSoft: 'rgba(45,212,191,0.14)',
+              sky: '#38BDF8',
+              skySoft: 'rgba(56,189,248,0.14)',
+              amber: '#F59E0B',
+              amberSoft: 'rgba(245,158,11,0.14)',
+              coral: '#F87171',
+              coralSoft: 'rgba(248,113,113,0.14)'
+            }
+          }
+        }
+      }
+    };
+  </script><style>body{color:#f8fafc;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;background-color:#0b0e14;font-family:Plus Jakarta Sans,system-ui,sans-serif;overflow-x:hidden}button[data-astro-cid-mc75ipjp],a[data-astro-cid-mc75ipjp]{touch-action:manipulation}.num[data-astro-cid-mc75ipjp]{font-variant-numeric:tabular-nums}.safe-bottom[data-astro-cid-mc75ipjp]{padding-bottom:max(.75rem, env(safe-area-inset-bottom))}.glass-dark[data-astro-cid-mc75ipjp]{-webkit-backdrop-filter:blur(14px);background:#0b0e14eb}.modal-bg[data-astro-cid-mc75ipjp]{-webkit-backdrop-filter:blur(8px);background:#000000bd}.bnav-btn[data-astro-cid-mc75ipjp]{color:#94a3b8}.bnav-btn[data-astro-cid-mc75ipjp].active{color:#2dd4bf}.bnav-btn[data-astro-cid-mc75ipjp].active svg[data-astro-cid-mc75ipjp]{stroke:#2dd4bf}@media (width<=640px){input[data-astro-cid-mc75ipjp],select[data-astro-cid-mc75ipjp],textarea[data-astro-cid-mc75ipjp]{font-size:16px!important}}
+</style></head><body class="min-h-screen pb-28 selection:bg-un-teal/30 selection:text-white" data-astro-cid-mc75ipjp><div id="paywall-gate" class="fixed inset-0 z-50 bg-[#0B0E14] flex items-center justify-center p-4 overflow-y-auto" data-astro-cid-mc75ipjp><div class="bg-[#131722] w-full max-w-md rounded-3xl border border-white/15 shadow-2xl overflow-hidden" data-astro-cid-mc75ipjp><div class="bg-[#0D1117] text-white px-6 py-6 text-center space-y-2 border-b border-white/10" data-astro-cid-mc75ipjp><div class="w-12 h-12 rounded-2xl bg-un-teal text-[#042F2E] mx-auto flex items-center justify-center shadow-lg shadow-teal-500/20" data-astro-cid-mc75ipjp><svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" data-astro-cid-mc75ipjp><rect x="3" y="11" width="18" height="11" rx="2" data-astro-cid-mc75ipjp></rect><path d="M7 11V7a5 5 0 0 1 10 0v4" data-astro-cid-mc75ipjp></path></svg></div><div class="text-[11px] font-extrabold uppercase tracking-widest text-un-teal" data-astro-cid-mc75ipjp>Acceso Exclusivo Clientes · Data Academy</div><h1 class="text-xl font-extrabold tracking-tight" data-astro-cid-mc75ipjp>Finanzas en Pareja V2</h1><p class="text-xs text-un-muted" data-astro-cid-mc75ipjp>Ingresa el correo Gmail con el que realizaste tu compra para desbloquear la App y tu Google Sheet compartido.</p></div><form id="form-verificar-pago" onsubmit="verificarAccesoPago(event)" class="p-6 space-y-4" data-astro-cid-mc75ipjp><div data-astro-cid-mc75ipjp><label class="block text-xs font-bold text-un-muted mb-1" data-astro-cid-mc75ipjp>Correo Gmail de tu compra *</label><input type="email" id="gate-email" required placeholder="tucorreo@gmail.com" class="w-full px-4 py-3 rounded-xl border border-white/15 bg-[#0B0E14] text-white text-sm font-semibold focus:outline-none focus:border-un-teal" data-astro-cid-mc75ipjp></div><button type="submit" id="btn-verificar-pago" class="w-full py-3.5 rounded-2xl bg-un-teal text-[#042F2E] font-extrabold text-sm hover:brightness-110 transition shadow-lg" data-astro-cid-mc75ipjp>🔓 Verificar acceso y entrar</button><p id="gate-msg" class="text-xs font-semibold text-center hidden" data-astro-cid-mc75ipjp></p><div id="gate-no-pagado" class="hidden p-4 rounded-2xl bg-[#0B0E14] border border-white/10 space-y-2.5 text-center" data-astro-cid-mc75ipjp><p class="text-xs text-un-muted" data-astro-cid-mc75ipjp>Ese correo aún no figura en compradores confirmados.</p><a href="https://express.culqi.com/pago/DE8703A066" target="_blank" rel="noopener noreferrer" class="block w-full py-3 rounded-xl bg-un-teal text-[#042F2E] text-xs font-extrabold" data-astro-cid-mc75ipjp>🔒 Adquirir Finanzas en Pareja V2 · S/ 39.90 ↗</a><a href="/finanzas_pareja" class="block text-[11px] font-bold text-un-teal hover:underline" data-astro-cid-mc75ipjp>Ver demo gratuita primero →</a></div><div class="pt-2 border-t border-white/10 flex items-center justify-between text-[11px] text-un-muted" data-astro-cid-mc75ipjp><span data-astro-cid-mc75ipjp>¿Acabas de pagar?</span><a href="https://wa.me/51986575257?text=Hola%2C%20ya%20tengo%20acceso%20a%20Finanzas%20en%20Pareja%20V2%20y%20necesito%20ayuda" target="_blank" rel="noopener noreferrer" class="font-bold text-un-teal hover:underline" data-astro-cid-mc75ipjp>Soporte WhatsApp ↗</a></div></form></div></div><!-- HEADER STICKY OSCURO --><header class="sticky top-0 z-30 glass-dark border-b border-white/10" data-astro-cid-mc75ipjp><div class="max-w-[780px] mx-auto px-4 py-2.5 flex items-center justify-between gap-2" data-astro-cid-mc75ipjp><div class="flex items-center gap-2 min-w-0" data-astro-cid-mc75ipjp><div class="w-7 h-7 rounded-lg bg-un-tealSoft border border-un-teal/30 text-un-teal flex items-center justify-center font-black text-xs shrink-0" data-astro-cid-mc75ipjp>P2</div><span class="font-extrabold text-sm tracking-tight truncate text-white" data-astro-cid-mc75ipjp>Pareja</span><button type="button" onclick="setTab('metas')" id="tab-metas" class="bnav-btn text-[10px] font-extrabold uppercase px-2.5 py-1 rounded-full bg-white/5 border border-white/10 hover:border-un-teal/40 transition shrink-0" data-astro-cid-mc75ipjp>🎯 Metas</button></div><div class="flex items-center gap-1 bg-un-card border border-white/10 rounded-full px-1.5 py-0.5" data-astro-cid-mc75ipjp><button type="button" onclick="cambiarMes(-1)" class="w-7 h-7 rounded-full hover:bg-white/10 text-un-muted hover:text-white font-bold text-sm" aria-label="Mes anterior" data-astro-cid-mc75ipjp>‹</button><span id="lbl-mes-actual" class="text-xs font-extrabold px-1.5 min-w-[92px] text-center capitalize text-white" data-astro-cid-mc75ipjp>Dic 2026</span><button type="button" onclick="cambiarMes(1)" class="w-7 h-7 rounded-full hover:bg-white/10 text-un-muted hover:text-white font-bold text-sm" aria-label="Mes siguiente" data-astro-cid-mc75ipjp>›</button></div></div></header><main class="max-w-[780px] mx-auto px-4 pt-5 space-y-5" data-astro-cid-mc75ipjp><!-- ==================== TAB 1: RESUMEN ==================== --><section id="view-resumen" class="space-y-4" data-astro-cid-mc75ipjp><div class="bg-gradient-to-br from-[#131722] to-[#0E2226] rounded-3xl border border-white/10 p-6 space-y-4 shadow-xl" data-astro-cid-mc75ipjp><div class="flex items-start justify-between gap-2" data-astro-cid-mc75ipjp><div data-astro-cid-mc75ipjp><div class="text-[11px] font-bold uppercase tracking-wider text-un-muted" data-astro-cid-mc75ipjp>Balance conjunto del mes</div><div id="kpi-disponible" class="text-3xl sm:text-4xl font-extrabold text-white num mt-1" data-astro-cid-mc75ipjp>S/ 0.00</div></div><button type="button" onclick="setTab('accesos')" id="pill-sync" class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-un-tealSoft border border-un-teal/30 text-un-teal hover:brightness-110 transition" data-astro-cid-mc75ipjp>⚙️ Activar Sheet</button></div><div class="grid grid-cols-3 gap-2.5 pt-2" data-astro-cid-mc75ipjp><div class="p-3 rounded-2xl bg-[#0B0E14]/70 border border-white/5" data-astro-cid-mc75ipjp><div class="text-un-muted text-[10px] uppercase font-bold" data-astro-cid-mc75ipjp>Ingresos</div><div id="kpi-ingresos" class="font-extrabold text-un-teal text-sm sm:text-base num mt-0.5" data-astro-cid-mc75ipjp>S/ 0</div></div><div class="p-3 rounded-2xl bg-[#0B0E14]/70 border border-white/5" data-astro-cid-mc75ipjp><div class="text-un-muted text-[10px] uppercase font-bold" data-astro-cid-mc75ipjp>Gastos</div><div id="kpi-gastos" class="font-extrabold text-un-coral text-sm sm:text-base num mt-0.5" data-astro-cid-mc75ipjp>S/ 0</div></div><div class="p-3 rounded-2xl bg-[#0B0E14]/70 border border-white/5" data-astro-cid-mc75ipjp><div class="text-un-muted text-[10px] uppercase font-bold" data-astro-cid-mc75ipjp>Ahorro</div><div id="kpi-ahorro" class="font-extrabold text-un-sky text-sm sm:text-base num mt-0.5" data-astro-cid-mc75ipjp>S/ 0</div></div></div><div class="grid grid-cols-2 gap-2.5 pt-1" data-astro-cid-mc75ipjp><button type="button" onclick="abrirModalRegistro('EGRESO')" class="py-2.5 rounded-xl bg-un-coralSoft border border-un-coral/30 text-un-coral text-xs font-extrabold hover:brightness-110 transition" data-astro-cid-mc75ipjp>− Registrar gasto</button><button type="button" onclick="abrirModalRegistro('INGRESO')" class="py-2.5 rounded-xl bg-un-teal text-[#042F2E] text-xs font-extrabold hover:brightness-110 transition" data-astro-cid-mc75ipjp>+ Registrar ingreso</button></div></div><!-- Aporte por integrante (Unisex: Persona 1 / Persona 2 / Ambos) --><div class="bg-un-card rounded-2xl border border-white/10 p-4 space-y-3" data-astro-cid-mc75ipjp><div class="flex items-center justify-between text-xs" data-astro-cid-mc75ipjp><span class="font-extrabold text-white" data-astro-cid-mc75ipjp>Resumen por integrante</span><span class="text-[11px] text-un-muted" data-astro-cid-mc75ipjp>Unisex · Editable en Sheet</span></div><div class="grid grid-cols-3 gap-2 text-xs" data-astro-cid-mc75ipjp><div class="p-3 rounded-xl bg-un-bg border border-un-sky/25" data-astro-cid-mc75ipjp><div class="text-[10px] font-bold text-un-sky uppercase" data-astro-cid-mc75ipjp>Persona 1</div><div id="kpi-p1-gasto" class="font-extrabold text-white num mt-0.5" data-astro-cid-mc75ipjp>S/ 0</div></div><div class="p-3 rounded-xl bg-un-bg border border-un-amber/25" data-astro-cid-mc75ipjp><div class="text-[10px] font-bold text-un-amber uppercase" data-astro-cid-mc75ipjp>Persona 2</div><div id="kpi-p2-gasto" class="font-extrabold text-white num mt-0.5" data-astro-cid-mc75ipjp>S/ 0</div></div><div class="p-3 rounded-xl bg-un-bg border border-un-teal/25" data-astro-cid-mc75ipjp><div class="text-[10px] font-bold text-un-teal uppercase" data-astro-cid-mc75ipjp>Ambos</div><div id="kpi-ambos-gasto" class="font-extrabold text-white num mt-0.5" data-astro-cid-mc75ipjp>S/ 0</div></div></div></div><!-- Presupuesto y gastos por categoría (2 columnas) --><div class="space-y-3" data-astro-cid-mc75ipjp><div class="flex items-center justify-between px-1" data-astro-cid-mc75ipjp><h2 class="font-extrabold text-sm text-white" data-astro-cid-mc75ipjp>Presupuesto y gastos del mes</h2><span id="lbl-cat-count" class="text-[11px] text-un-muted font-semibold" data-astro-cid-mc75ipjp>0 categorías</span></div><div id="lista-categorias" class="grid sm:grid-cols-2 gap-2.5 text-xs" data-astro-cid-mc75ipjp></div></div><!-- Últimos 5 movimientos --><div class="bg-un-card rounded-2xl border border-white/10 p-5 space-y-3" data-astro-cid-mc75ipjp><div class="flex items-center justify-between" data-astro-cid-mc75ipjp><h2 class="font-extrabold text-sm text-white" data-astro-cid-mc75ipjp>Últimos movimientos del mes</h2><button type="button" onclick="setTab('movs')" class="text-xs font-bold text-un-teal hover:underline" data-astro-cid-mc75ipjp>Ver todos →</button></div><div id="lista-resumen-movs" class="divide-y divide-white/10" data-astro-cid-mc75ipjp></div></div></section><!-- ==================== TAB 2: MOVIMIENTOS ==================== --><section id="view-movs" class="hidden space-y-4" data-astro-cid-mc75ipjp><div class="bg-un-card rounded-2xl border border-white/10 p-4 space-y-3" data-astro-cid-mc75ipjp><div class="flex flex-wrap items-center justify-between gap-2" data-astro-cid-mc75ipjp><h2 class="font-extrabold text-base text-white" data-astro-cid-mc75ipjp>Movimientos en pareja</h2><button type="button" onclick="sincronizarDesdeSheet()" class="px-3 py-1.5 rounded-full bg-un-tealSoft text-un-teal text-[11px] font-bold" data-astro-cid-mc75ipjp>🔄 Traer del Sheet</button></div><div class="grid sm:grid-cols-3 gap-2" data-astro-cid-mc75ipjp><input type="search" id="filtro-buscar" oninput="renderMovs()" placeholder="Buscar..." class="px-3.5 py-2 rounded-xl border border-white/15 bg-un-bg text-white text-xs focus:outline-none focus:border-un-teal" data-astro-cid-mc75ipjp><select id="filtro-tipo" onchange="renderMovs()" class="px-3 py-2 rounded-xl border border-white/15 bg-un-card2 text-white text-xs font-bold" data-astro-cid-mc75ipjp><option value="TODOS" data-astro-cid-mc75ipjp>Todos</option><option value="EGRESO" data-astro-cid-mc75ipjp>Solo Egresos</option><option value="INGRESO" data-astro-cid-mc75ipjp>Solo Ingresos</option></select><select id="filtro-persona" onchange="renderMovs()" class="px-3 py-2 rounded-xl border border-white/15 bg-un-card2 text-white text-xs font-bold" data-astro-cid-mc75ipjp><option value="TODOS" data-astro-cid-mc75ipjp>Quien sea</option><option value="Persona 1" data-astro-cid-mc75ipjp>Persona 1</option><option value="Persona 2" data-astro-cid-mc75ipjp>Persona 2</option><option value="Ambos" data-astro-cid-mc75ipjp>Ambos</option></select></div></div><div id="lista-movs-completa" class="bg-un-card rounded-2xl border border-white/10 p-4 divide-y divide-white/10" data-astro-cid-mc75ipjp></div></section><!-- ==================== TAB 3: METAS ==================== --><section id="view-metas" class="hidden space-y-4" data-astro-cid-mc75ipjp><div class="flex items-center justify-between" data-astro-cid-mc75ipjp><div data-astro-cid-mc75ipjp><h2 class="font-extrabold text-base text-white" data-astro-cid-mc75ipjp>Metas en pareja</h2><p class="text-xs text-un-muted" data-astro-cid-mc75ipjp>Proyecten juntos la fecha exacta de sus objetivos.</p></div><button type="button" onclick="agregarMeta()" class="px-3.5 py-2 rounded-full bg-un-teal text-[#042F2E] text-xs font-extrabold" data-astro-cid-mc75ipjp>+ Nueva meta</button></div><div id="lista-metas" class="space-y-3" data-astro-cid-mc75ipjp></div></section><!-- ==================== TAB 4: TARJETAS ==================== --><section id="view-tarjetas" class="hidden space-y-4" data-astro-cid-mc75ipjp><div id="card-mejor-tc" class="bg-un-tealSoft rounded-2xl border border-un-teal/30 p-5 flex items-center justify-between gap-4" data-astro-cid-mc75ipjp></div><div class="bg-un-card rounded-2xl border border-white/10 p-5 space-y-3" data-astro-cid-mc75ipjp><div class="flex items-center justify-between" data-astro-cid-mc75ipjp><h2 class="font-extrabold text-sm text-white" data-astro-cid-mc75ipjp>Tarjetas de ambos (corte y pago)</h2><button type="button" onclick="agregarTarjeta()" class="text-xs font-bold text-un-teal hover:underline" data-astro-cid-mc75ipjp>+ Agregar tarjeta</button></div><div id="lista-tarjetas" class="space-y-2.5" data-astro-cid-mc75ipjp></div></div></section><!-- ==================== TAB 5: SHEET Y ACCESOS ==================== --><section id="view-accesos" class="hidden space-y-4" data-astro-cid-mc75ipjp><div class="bg-un-card rounded-2xl border border-un-teal/30 p-5 space-y-4 shadow-lg" data-astro-cid-mc75ipjp><div data-astro-cid-mc75ipjp><span class="inline-block text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-un-tealSoft text-un-teal" data-astro-cid-mc75ipjp>Activación Automática · 1 Clic</span><h2 class="font-extrabold text-lg text-white mt-1.5" data-astro-cid-mc75ipjp>Crea y conecta su Google Sheet compartido</h2><p class="text-xs text-un-muted mt-0.5 leading-relaxed" data-astro-cid-mc75ipjp>Crea automáticamente una copia limpia de <b class="text-white" data-astro-cid-mc75ipjp>Finanzas en Pareja V2 (Unisex)</b> y compártela como Editor con ambos correos Gmail en 1 clic.</p></div><form id="form-auto-sheet" onsubmit="activarSheetAutomatico(event)" class="space-y-2.5" data-astro-cid-mc75ipjp><div class="grid sm:grid-cols-2 gap-2.5" data-astro-cid-mc75ipjp><input type="text" id="auto-nombre" required placeholder="Nombre de la pareja (ej. Alex y Sam)" class="px-3.5 py-2.5 rounded-xl border border-white/15 bg-un-bg text-white text-xs font-semibold focus:outline-none focus:border-un-teal" data-astro-cid-mc75ipjp><input type="email" id="auto-email" required placeholder="Gmail Persona 1 *" class="px-3.5 py-2.5 rounded-xl border border-white/15 bg-un-bg text-white text-xs font-semibold focus:outline-none focus:border-un-teal" data-astro-cid-mc75ipjp></div><div class="grid sm:grid-cols-2 gap-2.5" data-astro-cid-mc75ipjp><input type="email" id="auto-email2" placeholder="Gmail Persona 2 (opcional, se comparte solo)" class="px-3.5 py-2.5 rounded-xl border border-white/15 bg-un-bg text-white text-xs font-semibold focus:outline-none focus:border-un-teal" data-astro-cid-mc75ipjp><button type="submit" id="btn-auto-sheet" class="py-2.5 px-4 rounded-xl bg-un-teal text-[#042F2E] text-xs font-extrabold hover:brightness-110 transition" data-astro-cid-mc75ipjp>🚀 Crear y conectar Sheet de Pareja</button></div></form><div id="mi-sheet-conectado" class="hidden p-3.5 rounded-xl bg-un-tealSoft border border-un-teal/30 flex flex-wrap items-center justify-between gap-2 text-xs" data-astro-cid-mc75ipjp><div data-astro-cid-mc75ipjp><div class="font-extrabold text-un-teal" data-astro-cid-mc75ipjp>🟢 Su Google Sheet compartido está conectado</div><div id="lbl-mi-sheet-nombre" class="text-[11px] text-white/80" data-astro-cid-mc75ipjp></div></div><a id="link-mi-sheet" href="https://docs.google.com/spreadsheets/d/1qSdUGr4H45VSiuNrK6W5-ZWlrZouQqfxk_voXnaz-sA/edit" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-un-teal text-[#042F2E] text-xs font-extrabold" data-astro-cid-mc75ipjp>📊 Abrir nuestro Google Sheet ↗</a></div><p id="acc-sync-msg" class="text-xs font-semibold text-un-muted" data-astro-cid-mc75ipjp></p><div class="pt-3 border-t border-white/10 flex flex-wrap gap-2" data-astro-cid-mc75ipjp><button type="button" onclick="subirTodosAlSheet()" class="px-4 py-2 rounded-xl bg-un-tealSoft text-un-teal text-xs font-extrabold" data-astro-cid-mc75ipjp>☁️ Subir movimientos al Sheet</button><button type="button" onclick="sincronizarDesdeSheet()" class="px-4 py-2 rounded-xl bg-white/5 border border-white/10 text-white text-xs font-bold" data-astro-cid-mc75ipjp>🔄 Traer últimos del Sheet</button><button type="button" onclick="exportarCSV()" class="px-4 py-2 rounded-xl bg-white/5 border border-white/10 text-white text-xs font-bold" data-astro-cid-mc75ipjp>📥 Exportar CSV</button></div></div><div class="bg-un-card rounded-2xl border border-white/10 p-5 space-y-3" data-astro-cid-mc75ipjp><h3 class="font-extrabold text-sm text-white" data-astro-cid-mc75ipjp>📂 Recursos y manuales (Pareja V2)</h3><div class="grid sm:grid-cols-2 gap-2.5" data-astro-cid-mc75ipjp><a href="https://docs.google.com/spreadsheets/d/1qSdUGr4H45VSiuNrK6W5-ZWlrZouQqfxk_voXnaz-sA/copy" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-white/5 border border-white/10 text-white text-xs font-bold" data-astro-cid-mc75ipjp>📋 Copiar plantilla manual ↗</a><a href="https://drive.google.com/drive/folders/1pqiuxNGZQwWilAoxTlMw9SjSJjrw-wF-" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-white/5 border border-white/10 text-white text-xs font-bold" data-astro-cid-mc75ipjp>📂 Carpeta Drive (Manuales) ↗</a><a href="https://campus.dataacademylatam.com" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-white/5 border border-white/10 text-white text-xs font-bold sm:col-span-2" data-astro-cid-mc75ipjp>🎓 Ir al Campus de Tutoriales ↗</a></div></div><div class="bg-un-card rounded-2xl border border-white/10 p-4 flex flex-wrap items-center justify-between gap-3" data-astro-cid-mc75ipjp><div class="text-xs" data-astro-cid-mc75ipjp><div class="font-extrabold text-white" data-astro-cid-mc75ipjp>¿Necesitan ayuda para conectar los dos correos?</div><div class="text-un-muted" data-astro-cid-mc75ipjp>Escríbannos por WhatsApp y los guiamos paso a paso.</div></div><a href="https://wa.me/51986575257?text=Hola%2C%20ya%20tengo%20acceso%20a%20Finanzas%20en%20Pareja%20V2%20y%20necesito%20ayuda" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-full bg-un-teal text-[#042F2E] text-xs font-extrabold" data-astro-cid-mc75ipjp>💬 Soporte WhatsApp</a></div></section></main><!-- BARRA DE NAVEGACIÓN INFERIOR TIPO TIKTOK (SVG "+" centrado al píxel) --><nav aria-label="Navegación inferior" class="fixed bottom-0 inset-x-0 z-40 bg-[#0D1117]/95 backdrop-blur-md border-t border-white/10 pt-2 px-2 safe-bottom" data-astro-cid-mc75ipjp><div class="max-w-[520px] mx-auto grid grid-cols-5 items-end" data-astro-cid-mc75ipjp><button type="button" onclick="setTab('resumen')" id="tab-resumen" class="bnav-btn active flex flex-col items-center gap-1 py-1 text-[10px] font-bold transition" data-astro-cid-mc75ipjp><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-astro-cid-mc75ipjp><path d="M3 10.5 12 3l9 7.5" data-astro-cid-mc75ipjp></path><path d="M5 10v10h14V10" data-astro-cid-mc75ipjp></path></svg><span data-astro-cid-mc75ipjp>Inicio</span></button><button type="button" onclick="setTab('movs')" id="tab-movs" class="bnav-btn flex flex-col items-center gap-1 py-1 text-[10px] font-bold transition" data-astro-cid-mc75ipjp><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-astro-cid-mc75ipjp><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01" data-astro-cid-mc75ipjp></path></svg><span data-astro-cid-mc75ipjp>Movs</span></button><div class="flex flex-col items-center -mt-5" data-astro-cid-mc75ipjp><button type="button" onclick="abrirModalRegistro('EGRESO')" aria-label="Registrar movimiento" class="w-14 h-14 rounded-full bg-un-teal text-[#042F2E] shadow-xl shadow-teal-500/35 border-4 border-[#0B0E14] hover:brightness-110 active:scale-95 transition flex items-center justify-center" data-astro-cid-mc75ipjp><svg class="w-7 h-7 block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-astro-cid-mc75ipjp><path d="M12 5v14M5 12h14" data-astro-cid-mc75ipjp></path></svg></button><span class="text-[10px] font-bold text-un-teal mt-0.5" data-astro-cid-mc75ipjp>Nuevo</span></div><button type="button" onclick="setTab('tarjetas')" id="tab-tarjetas" class="bnav-btn flex flex-col items-center gap-1 py-1 text-[10px] font-bold transition" data-astro-cid-mc75ipjp><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-astro-cid-mc75ipjp><rect x="2" y="5" width="20" height="14" rx="2" data-astro-cid-mc75ipjp></rect><path d="M2 10h20" data-astro-cid-mc75ipjp></path></svg><span data-astro-cid-mc75ipjp>Tarjetas</span></button><button type="button" onclick="setTab('accesos')" id="tab-accesos" class="bnav-btn flex flex-col items-center gap-1 py-1 text-[10px] font-bold transition" data-astro-cid-mc75ipjp><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-astro-cid-mc75ipjp><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" data-astro-cid-mc75ipjp></path><path d="M14 2v6h6" data-astro-cid-mc75ipjp></path><path d="M8 13h8M8 17h8" data-astro-cid-mc75ipjp></path></svg><span data-astro-cid-mc75ipjp>Sheet</span></button></div></nav><!-- MODAL DE REGISTRO RÁPIDO (INCLUYE QUIÉN PAGÓ: PERSONA 1 / PERSONA 2 / AMBOS) --><div id="modal-registro" class="hidden fixed inset-0 z-50 modal-bg flex items-end sm:items-center justify-center sm:p-4" data-astro-cid-mc75ipjp><div class="bg-un-card text-white w-full sm:max-w-md rounded-t-3xl sm:rounded-3xl border border-white/15 shadow-2xl overflow-hidden max-h-[92dvh] overflow-y-auto safe-bottom" data-astro-cid-mc75ipjp><div class="flex items-center justify-between px-5 py-4 bg-un-bg border-b border-white/10" data-astro-cid-mc75ipjp><h3 class="font-extrabold text-sm" data-astro-cid-mc75ipjp>Registrar movimiento (Pareja)</h3><button type="button" onclick="cerrarModalRegistro()" class="w-8 h-8 rounded-full hover:bg-white/10 text-un-muted font-bold" data-astro-cid-mc75ipjp>✕</button></div><form id="form-registro" onsubmit="guardarMovimiento(event)" class="p-5 space-y-3.5" data-astro-cid-mc75ipjp><div class="grid grid-cols-2 gap-2 p-1 rounded-2xl bg-un-bg border border-white/10" data-astro-cid-mc75ipjp><button type="button" id="btn-tipo-egreso" onclick="setTipoForm('EGRESO')" class="py-2 rounded-xl text-xs font-extrabold bg-un-coral text-[#1C060A] transition" data-astro-cid-mc75ipjp>Egreso (Gasto)</button><button type="button" id="btn-tipo-ingreso" onclick="setTipoForm('INGRESO')" class="py-2 rounded-xl text-xs font-extrabold text-un-muted transition" data-astro-cid-mc75ipjp>Ingreso</button></div><input type="hidden" id="f-tipo" value="EGRESO" data-astro-cid-mc75ipjp><div data-astro-cid-mc75ipjp><label class="block text-[11px] font-bold text-un-muted mb-1 text-center uppercase" data-astro-cid-mc75ipjp>Monto (S/)</label><input type="number" step="0.01" min="0.01" id="f-monto" required placeholder="0.00" class="w-full py-3 rounded-2xl border border-white/15 bg-un-bg text-white text-center text-3xl font-extrabold num focus:outline-none focus:border-un-teal" data-astro-cid-mc75ipjp></div><div class="grid grid-cols-3 gap-2" data-astro-cid-mc75ipjp><label class="col-span-3 block text-xs" data-astro-cid-mc75ipjp><span class="font-bold text-un-muted" data-astro-cid-mc75ipjp>¿De quién es?</span><select id="f-persona" class="mt-1 w-full px-3 py-2.5 rounded-xl border border-white/15 bg-un-card2 text-white font-bold" data-astro-cid-mc75ipjp><option value="Ambos" data-astro-cid-mc75ipjp>🤝 Ambos (Compartido)</option><option value="Persona 1" data-astro-cid-mc75ipjp>👤 Persona 1</option><option value="Persona 2" data-astro-cid-mc75ipjp>👤 Persona 2</option></select></label></div><div class="grid sm:grid-cols-2 gap-3" data-astro-cid-mc75ipjp><label class="block text-xs" data-astro-cid-mc75ipjp><span class="font-bold text-un-muted" data-astro-cid-mc75ipjp>Descripción *</span><input type="text" id="f-desc" required placeholder="Ej. Supermercado, Alquiler..." class="mt-1 w-full px-3 py-2.5 rounded-xl border border-white/15 bg-un-bg text-white font-semibold" data-astro-cid-mc75ipjp></label><label class="block text-xs" data-astro-cid-mc75ipjp><span class="font-bold text-un-muted" data-astro-cid-mc75ipjp>Fecha *</span><input type="date" id="f-fecha" required class="mt-1 w-full px-3 py-2.5 rounded-xl border border-white/15 bg-un-bg text-white font-semibold" data-astro-cid-mc75ipjp></label></div><div class="grid sm:grid-cols-2 gap-3" data-astro-cid-mc75ipjp><label class="block text-xs" data-astro-cid-mc75ipjp><span class="font-bold text-un-muted" data-astro-cid-mc75ipjp>Categoría</span><select id="f-cat" class="mt-1 w-full px-3 py-2.5 rounded-xl border border-white/15 bg-un-card2 text-white font-semibold" data-astro-cid-mc75ipjp><option value="GASTOS_FIJOS" data-astro-cid-mc75ipjp>GASTOS_FIJOS</option><option value="GASTOS_PERSONALES" data-astro-cid-mc75ipjp>GASTOS_PERSONALES</option><option value="DIVERSIÓN" data-astro-cid-mc75ipjp>DIVERSIÓN</option><option value="EDUCACIÓN" data-astro-cid-mc75ipjp>EDUCACIÓN</option><option value="AHORRA " data-astro-cid-mc75ipjp>AHORRA</option><option value="INVERSION" data-astro-cid-mc75ipjp>INVERSION</option><option value="SALUD" data-astro-cid-mc75ipjp>SALUD</option><option value="SUELDO" data-astro-cid-mc75ipjp>SUELDO</option></select></label><label class="block text-xs" data-astro-cid-mc75ipjp><span class="font-bold text-un-muted" data-astro-cid-mc75ipjp>Cuenta / Método</span><select id="f-cuenta" class="mt-1 w-full px-3 py-2.5 rounded-xl border border-white/15 bg-un-card2 text-white font-semibold" data-astro-cid-mc75ipjp><option value="YAPE" data-astro-cid-mc75ipjp>YAPE</option><option value="BBVA/PLIN" data-astro-cid-mc75ipjp>BBVA/PLIN</option><option value="IBK/PLIN" data-astro-cid-mc75ipjp>IBK/PLIN</option><option value="TC INTERBANK" data-astro-cid-mc75ipjp>TC INTERBANK</option><option value="TC BBVA" data-astro-cid-mc75ipjp>TC BBVA</option><option value="TC BCP" data-astro-cid-mc75ipjp>TC BCP</option><option value="TC SCOTIABANK" data-astro-cid-mc75ipjp>TC SCOTIABANK</option><option value="EFECTIVO" data-astro-cid-mc75ipjp>EFECTIVO</option><option value="TRANSFERENCIA" data-astro-cid-mc75ipjp>TRANSFERENCIA</option></select></label></div><button type="submit" class="w-full py-3.5 rounded-2xl bg-un-teal text-[#042F2E] font-extrabold text-sm hover:brightness-110 transition shadow-lg" data-astro-cid-mc75ipjp>💾 Guardar movimiento</button><p id="form-msg" class="text-[11px] text-center font-semibold text-un-teal hidden" data-astro-cid-mc75ipjp></p></form></div></div><script>(function(){const APPS_SCRIPT_DEFAULT = "https://script.google.com/macros/s/AKfycbzPzfZOT0Dm_JD_in-6LfTlgbdr-eYYiko0SuAOlBtFbfAi5SY8N5YOq80Pm13KnLVMqQ/exec";
+const requirePayment = true;
+
+    const KEY_DATA = 'da_fp_pareja_v2_data';
+    const KEY_SHEET_ID = 'da_fp_pareja_sheet_id';
+    const KEY_SHEET_URL = 'da_fp_pareja_sheet_url';
+    const KEY_SHEET_NAME = 'da_fp_pareja_sheet_name';
+    const KEY_VERIFIED_EMAIL = 'da_fp_pareja_verified_email';
+    const KEY_VERIFIED_NAME = 'da_fp_pareja_verified_name';
+
+    function hoyISO() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+    function getUserSheetId() { return (localStorage.getItem(KEY_SHEET_ID) || '').trim(); }
+
+    const hoy = new Date();
+    let mesCursor = new Date(hoy.getFullYear(), hoy.getMonth(), 1);
+
+    function cargarEstado() {
+      try { const raw = localStorage.getItem(KEY_DATA); if (raw) return JSON.parse(raw); } catch (_) {}
+      return {
+        movs: [],
+        metas: [{ nombre: 'Fondo de emergencia conjunto', objetivo: 12000, ahorrado: 0, aporte: 600 }],
+        tarjetas: [
+          { nombre: 'TC INTERBANK', corte: 25, pago: 21 },
+          { nombre: 'TC BBVA', corte: 20, pago: 16 },
+          { nombre: 'TC BCP', corte: 18, pago: 12 }
+        ]
+      };
+    }
+    let state = cargarEstado();
+    function guardarEstado() { localStorage.setItem(KEY_DATA, JSON.stringify(state)); }
+
+    const fmt = (n) => 'S/ ' + Number(n || 0).toLocaleString('es-PE', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    const fmtInt = (n) => 'S/ ' + Math.round(Number(n || 0)).toLocaleString('es-PE');
+    function mesKey(d) { return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`; }
+
+    function actualizarSyncBadge() {
+      const sId = getUserSheetId();
+      const sUrl = (localStorage.getItem(KEY_SHEET_URL) || '').trim();
+      const sName = (localStorage.getItem(KEY_SHEET_NAME) || '').trim();
+      const pill = document.getElementById('pill-sync');
+      const box = document.getElementById('mi-sheet-conectado');
+      if (pill) pill.textContent = sId ? '🟢 Sheet Pareja activo' : '⚙️ Activar Sheet';
+      if (box && sId) {
+        box.classList.remove('hidden');
+        document.getElementById('lbl-mi-sheet-nombre').textContent = sName || `Sheet ID: ${sId}`;
+        document.getElementById('link-mi-sheet').href = sUrl || `https://docs.google.com/spreadsheets/d/${sId}/edit`;
+      }
+    }
+
+    function cambiarMes(delta) { mesCursor = new Date(mesCursor.getFullYear(), mesCursor.getMonth() + delta, 1); renderTodo(); }
+    function setTab(tab) {
+      ['resumen', 'movs', 'metas', 'tarjetas', 'accesos'].forEach(t => {
+        document.getElementById('view-' + t)?.classList.toggle('hidden', t !== tab);
+        document.getElementById('tab-' + t)?.classList.toggle('active', t === tab);
+      });
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      renderTodo();
+    }
+
+    function movsDelMes() {
+      const k = mesKey(mesCursor);
+      return state.movs.filter(m => String(m.fecha || '').startsWith(k)).sort((a, b) => String(b.fecha).localeCompare(String(a.fecha)));
+    }
+
+    function renderResumen() {
+      const lista = movsDelMes();
+      let ing = 0, gas = 0, aho = 0, p1 = 0, p2 = 0, amb = 0;
+      const porCat = {};
+      lista.forEach(m => {
+        const val = Number(m.monto) || 0;
+        const cat = String(m.categoria || 'OTROS').trim().toUpperCase();
+        const per = String(m.persona || 'Ambos');
+        if (m.tipo_mov === 'INGRESO') ing += val;
+        else {
+          if (cat.startsWith('AHORR') || cat === 'INVERSION') aho += val;
+          else gas += val;
+          porCat[cat] = (porCat[cat] || 0) + val;
+          if (per === 'Persona 1') p1 += val;
+          else if (per === 'Persona 2') p2 += val;
+          else amb += val;
+        }
+      });
+      document.getElementById('kpi-disponible').textContent = fmt(ing - gas - aho);
+      document.getElementById('kpi-ingresos').textContent = fmtInt(ing);
+      document.getElementById('kpi-gastos').textContent = fmtInt(gas);
+      document.getElementById('kpi-ahorro').textContent = fmtInt(aho);
+      document.getElementById('kpi-p1-gasto').textContent = fmtInt(p1);
+      document.getElementById('kpi-p2-gasto').textContent = fmtInt(p2);
+      document.getElementById('kpi-ambos-gasto').textContent = fmtInt(amb);
+
+      const cats = Object.entries(porCat).sort((a, b) => b[1] - a[1]);
+      const tot = gas + aho;
+      document.getElementById('lbl-cat-count').textContent = `${cats.length} categorías`;
+      document.getElementById('lista-categorias').innerHTML = cats.length === 0
+        ? '<div class="sm:col-span-2 bg-un-card rounded-2xl border border-white/10 p-4 text-un-muted">Sin egresos registrados este mes. Toca <b>+</b> para empezar.</div>'
+        : cats.map(([cat, total]) => {
+            const pct = tot > 0 ? Math.round((total / tot) * 100) : 0;
+            return `<div class="bg-un-card rounded-2xl border border-white/10 p-4 space-y-2"><div class="flex justify-between font-bold"><span class="text-white truncate">${cat}</span><span class="text-un-teal num">${pct}%</span></div><div class="text-sm font-extrabold text-white num">${fmt(total)}</div><div class="h-1.5 rounded-full bg-white/10 overflow-hidden"><div class="h-full rounded-full bg-un-teal" style="width:${pct}%"></div></div></div>`;
+          }).join('');
+
+      document.getElementById('lista-resumen-movs').innerHTML = lista.length === 0
+        ? '<p class="text-xs text-un-muted py-2">Aún no hay movimientos este mes.</p>'
+        : lista.slice(0, 5).map(m => renderMovRow(m, false)).join('');
+    }
+
+    function renderMovRow(m, conDel) {
+      const isIng = m.tipo_mov === 'INGRESO';
+      return `<div class="py-2.5 flex items-center justify-between gap-2 text-xs"><div class="min-w-0"><div class="font-bold text-white truncate">${(m.descripcion || '').replace(/</g, '&lt;')}</div><div class="text-[11px] text-un-muted">${m.fecha || ''} · ${m.persona || 'Ambos'} · ${m.categoria || ''} · ${m.cuenta || ''}</div></div><div class="flex items-center gap-2 shrink-0"><span class="font-extrabold num ${isIng ? 'text-un-teal' : 'text-un-coral'}">${isIng ? '+' : '-'} ${fmt(m.monto)}</span>${conDel ? `<button type="button" onclick="eliminarMov('${m.id}')" class="w-7 h-7 rounded-lg text-un-muted hover:text-un-coral">✕</button>` : ''}</div></div>`;
+    }
+
+    function renderMovs() {
+      const q = (document.getElementById('filtro-buscar')?.value || '').trim().toLowerCase();
+      const tipo = document.getElementById('filtro-tipo')?.value || 'TODOS';
+      const per = document.getElementById('filtro-persona')?.value || 'TODOS';
+      const lista = movsDelMes().filter(m => {
+        if (tipo !== 'TODOS' && m.tipo_mov !== tipo) return false;
+        if (per !== 'TODOS' && (m.persona || 'Ambos') !== per) return false;
+        if (!q) return true;
+        return `${m.descripcion} ${m.categoria} ${m.cuenta} ${m.persona}`.toLowerCase().includes(q);
+      });
+      document.getElementById('lista-movs-completa').innerHTML = lista.length === 0
+        ? '<p class="text-xs text-un-muted py-3 text-center">No hay movimientos en este mes.</p>'
+        : lista.map(m => renderMovRow(m, true)).join('');
+    }
+
+    function eliminarMov(id) { state.movs = state.movs.filter(m => m.id !== id); guardarEstado(); renderTodo(); }
+
+    function renderMetas() {
+      const cont = document.getElementById('lista-metas');
+      cont.innerHTML = state.metas.map((meta, i) => {
+        const obj = Math.max(1, Number(meta.objetivo) || 1);
+        const aho = Math.max(0, Number(meta.ahorrado) || 0);
+        const ap = Math.max(0, Number(meta.aporte) || 0);
+        const pct = Math.min(100, Math.round((aho / obj) * 100));
+        const filled = Math.round((pct / 100) * 12);
+        const falta = Math.max(0, obj - aho);
+        const txtFecha = falta === 0 ? '✓ ¡Meta completada!' : (ap > 0 ? `Ahorrando ${fmtInt(ap)}/mes, la logran en ${Math.ceil(falta / ap)} meses.` : 'Define un aporte mensual.');
+        return `<div class="bg-un-card rounded-2xl border border-white/10 p-5 space-y-3"><div class="flex justify-between gap-2"><input type="text" value="${meta.nombre.replace(/"/g, '&quot;')}" onchange="actualizarMeta(${i},'nombre',this.value)" class="font-extrabold text-sm text-white bg-transparent flex-1 min-w-0" /><span class="px-2.5 py-0.5 rounded-full bg-un-tealSoft text-un-teal text-xs font-extrabold num">${pct}%</span></div><div class="grid grid-cols-3 gap-2 text-xs"><label><span class="text-[10px] text-un-muted font-bold">Objetivo</span><input type="number" value="${obj}" onchange="actualizarMeta(${i},'objetivo',Number(this.value))" class="mt-1 w-full px-2.5 py-1.5 rounded-xl border border-white/15 bg-un-bg text-white font-bold num" /></label><label><span class="text-[10px] text-un-muted font-bold">Ahorrado</span><input type="number" value="${aho}" onchange="actualizarMeta(${i},'ahorrado',Number(this.value))" class="mt-1 w-full px-2.5 py-1.5 rounded-xl border border-white/15 bg-un-bg text-white font-bold num" /></label><label><span class="text-[10px] text-un-muted font-bold">Aporte/mes</span><input type="number" value="${ap}" onchange="actualizarMeta(${i},'aporte',Number(this.value))" class="mt-1 w-full px-2.5 py-1.5 rounded-xl border border-white/15 bg-un-bg text-white font-bold num" /></label></div><div class="grid grid-cols-12 gap-1">${Array.from({ length: 12 }, (_, k) => `<div class="h-2.5 rounded-sm ${k < filled ? 'bg-un-teal' : 'bg-white/10'}"></div>`).join('')}</div><p class="text-xs font-semibold text-un-teal">${txtFecha}</p></div>`;
+      }).join('');
+    }
+    function actualizarMeta(i, c, v) { state.metas[i][c] = v; guardarEstado(); renderMetas(); }
+    function agregarMeta() { state.metas.push({ nombre: 'Nueva meta en pareja', objetivo: 5000, ahorrado: 0, aporte: 400 }); guardarEstado(); renderMetas(); }
+
+    function diasSinInteres(corte, pago) {
+      const d = hoy.getDate();
+      return (corte >= d ? corte - d : 30 - d + corte) + (pago >= corte ? pago - corte : 30 - corte + pago);
+    }
+    function renderTarjetas() {
+      const evals = state.tarjetas.map((t, i) => ({ ...t, i, dias: diasSinInteres(Number(t.corte) || 15, Number(t.pago) || 5) }));
+      const mejor = [...evals].sort((a, b) => b.dias - a.dias)[0];
+      document.getElementById('card-mejor-tc').innerHTML = mejor
+        ? `<div><div class="text-[10px] font-extrabold uppercase text-un-teal">Mejor tarjeta hoy</div><div class="text-xl font-extrabold text-white">${mejor.nombre}</div><p class="text-xs text-un-muted mt-1">Hasta <b class="text-white">${mejor.dias} días sin intereses</b>.</p></div><div class="text-3xl">💳</div>`
+        : '';
+      document.getElementById('lista-tarjetas').innerHTML = evals.map(t => `<div class="p-3 rounded-xl bg-un-bg border border-white/10 flex flex-wrap items-center justify-between gap-2 text-xs"><input type="text" value="${t.nombre.replace(/"/g, '&quot;')}" onchange="actualizarTC(${t.i},'nombre',this.value)" class="font-bold text-white bg-transparent flex-1" /><div class="flex items-center gap-2"><label class="text-[11px] text-un-muted">Corte <input type="number" value="${t.corte}" onchange="actualizarTC(${t.i},'corte',Number(this.value))" class="w-12 ml-1 px-1.5 py-1 rounded-lg bg-un-card2 text-white text-center font-bold num" /></label><label class="text-[11px] text-un-muted">Pago <input type="number" value="${t.pago}" onchange="actualizarTC(${t.i},'pago',Number(this.value))" class="w-12 ml-1 px-1.5 py-1 rounded-lg bg-un-card2 text-white text-center font-bold num" /></label><span class="px-2 py-0.5 rounded-full bg-un-tealSoft text-un-teal font-extrabold">${t.dias}d</span></div></div>`).join('');
+    }
+    function actualizarTC(i, c, v) { state.tarjetas[i][c] = v; guardarEstado(); renderTarjetas(); }
+    function agregarTarjeta() { state.tarjetas.push({ nombre: 'TC NUEVA', corte: 22, pago: 18 }); guardarEstado(); renderTarjetas(); }
+
+    function setTipoForm(tipo) {
+      document.getElementById('f-tipo').value = tipo;
+      document.getElementById('btn-tipo-egreso').className = tipo === 'EGRESO' ? 'py-2 rounded-xl text-xs font-extrabold bg-un-coral text-[#1C060A]' : 'py-2 rounded-xl text-xs font-extrabold text-un-muted';
+      document.getElementById('btn-tipo-ingreso').className = tipo === 'INGRESO' ? 'py-2 rounded-xl text-xs font-extrabold bg-un-teal text-[#042F2E]' : 'py-2 rounded-xl text-xs font-extrabold text-un-muted';
+      document.getElementById('f-cat').value = tipo === 'INGRESO' ? 'SUELDO' : 'GASTOS_PERSONALES';
+    }
+    function abrirModalRegistro(tipo) {
+      setTipoForm(tipo || 'EGRESO');
+      document.getElementById('f-fecha').value = hoyISO();
+      document.getElementById('f-monto').value = '';
+      document.getElementById('f-desc').value = '';
+      document.getElementById('form-msg').classList.add('hidden');
+      document.getElementById('modal-registro').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+      setTimeout(() => document.getElementById('f-monto').focus(), 80);
+    }
+    function cerrarModalRegistro() { document.getElementById('modal-registro').classList.add('hidden'); document.body.style.overflow = ''; }
+
+    async function postSheet(payload) {
+      try {
+        const r = await fetch(APPS_SCRIPT_DEFAULT, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ ...payload, producto: 'pareja' }) });
+        return await r.json().catch(() => ({ ok: true }));
+      } catch (_) {
+        await fetch(APPS_SCRIPT_DEFAULT, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ ...payload, producto: 'pareja' }) });
+        return { ok: true };
+      }
+    }
+    function jsonp(url) {
+      return new Promise((resolve, reject) => {
+        const cb = '__fpPar_' + Date.now() + '_' + Math.floor(Math.random() * 10000);
+        const s = document.createElement('script');
+        const t = setTimeout(() => { clean(); reject(new Error('Tiempo agotado.')); }, 12000);
+        function clean() { clearTimeout(t); delete window[cb]; if (s.parentNode) s.parentNode.removeChild(s); }
+        window[cb] = (d) => { clean(); resolve(d); };
+        s.onerror = () => { clean(); reject(new Error('Error de conexión.')); };
+        s.src = url + (url.includes('?') ? '&' : '?') + 'callback=' + cb;
+        document.body.appendChild(s);
+      });
+    }
+
+    async function guardarMovimiento(e) {
+      e.preventDefault();
+      const mov = {
+        id: 'WEB-' + Date.now(),
+        tipo_mov: document.getElementById('f-tipo').value,
+        monto: Number(document.getElementById('f-monto').value) || 0,
+        descripcion: document.getElementById('f-desc').value.trim(),
+        fecha: document.getElementById('f-fecha').value || hoyISO(),
+        categoria: document.getElementById('f-cat').value,
+        cuenta: document.getElementById('f-cuenta').value,
+        persona: document.getElementById('f-persona').value
+      };
+      if (mov.monto <= 0 || !mov.descripcion) return;
+      state.movs.unshift(mov);
+      guardarEstado();
+      renderTodo();
+      const msg = document.getElementById('form-msg');
+      msg.classList.remove('hidden');
+      msg.textContent = '⏳ Guardando en su Google Sheet (BD)...';
+      await postSheet({ action: 'guardar', sheetId: getUserSheetId(), movimiento: mov });
+      msg.textContent = '✅ Guardado en la App y en su Google Sheet.';
+      setTimeout(cerrarModalRegistro, 450);
+    }
+
+    async function activarSheetAutomatico(e) {
+      e.preventDefault();
+      const msg = document.getElementById('acc-sync-msg');
+      const btn = document.getElementById('btn-auto-sheet');
+      const nombre = document.getElementById('auto-nombre').value.trim();
+      const email = document.getElementById('auto-email').value.trim();
+      const email2 = document.getElementById('auto-email2').value.trim();
+      btn.disabled = true;
+      btn.textContent = '⏳ Creando Sheet...';
+      msg.textContent = 'Creando copia limpia unisex y compartiendo con sus correos...';
+      try {
+        const q = `?action=crear_copia&producto=pareja&nombre=${encodeURIComponent(nombre)}&email=${encodeURIComponent(email)}&email2=${encodeURIComponent(email2)}`;
+        const res = await jsonp(APPS_SCRIPT_DEFAULT + q);
+        if (res && res.ok && res.sheetId) {
+          localStorage.setItem(KEY_SHEET_ID, res.sheetId);
+          localStorage.setItem(KEY_SHEET_URL, res.sheetUrl);
+          localStorage.setItem(KEY_SHEET_NAME, res.sheetName || 'Finanzas en Pareja V2');
+          actualizarSyncBadge();
+          msg.textContent = `✅ ¡Listo! Creamos "${res.sheetName}" compartido con ambos.`;
+          msg.className = 'text-xs font-bold text-un-teal';
+        } else {
+          msg.textContent = '⚠️ ' + (res?.error || 'No se pudo crear.');
+          msg.className = 'text-xs font-semibold text-un-coral';
+        }
+      } catch (err) {
+        msg.textContent = '⚠️ ' + err.message;
+        msg.className = 'text-xs font-semibold text-un-coral';
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '🚀 Crear y conectar Sheet de Pareja';
+      }
+    }
+
+    async function subirTodosAlSheet() {
+      const msg = document.getElementById('acc-sync-msg');
+      msg.textContent = `⏳ Subiendo ${state.movs.length} movimientos a BD...`;
+      await postSheet({ action: 'guardar_lote', sheetId: getUserSheetId(), movimientos: state.movs });
+      msg.textContent = `✅ ¡Enviados ${state.movs.length} movimientos!`;
+      msg.className = 'text-xs font-bold text-un-teal';
+    }
+
+    async function sincronizarDesdeSheet() {
+      const msg = document.getElementById('acc-sync-msg');
+      try {
+        const sId = getUserSheetId();
+        const res = await jsonp(APPS_SCRIPT_DEFAULT + '?action=listar&producto=pareja&limit=60' + (sId ? '&sheetId=' + encodeURIComponent(sId) : ''));
+        if (res && res.ok && Array.isArray(res.recientes)) {
+          const existing = new Set(state.movs.map(m => `${m.fecha}|${m.monto}|${m.descripcion}`));
+          let nuevos = 0;
+          res.recientes.forEach(r => {
+            const k = `${r.fecha}|${r.monto}|${r.descripcion}`;
+            if (!existing.has(k) && Number(r.monto) > 0) { state.movs.push({ id: r.id || ('SH-' + Date.now() + '-' + nuevos), ...r }); nuevos++; }
+          });
+          guardarEstado();
+          renderTodo();
+          if (msg) { msg.textContent = `✅ Sincronizado (${nuevos} nuevos).`; msg.className = 'text-xs font-bold text-un-teal'; }
+        }
+      } catch (err) {
+        if (msg) { msg.textContent = '⚠️ ' + err.message; msg.className = 'text-xs font-semibold text-un-coral'; }
+      }
+    }
+
+    function exportarCSV() {
+      const headers = ['id', 'tipo_mov', 'monto', 'fecha', 'descripcion', 'cuenta', 'categoria', 'persona'];
+      const rows = state.movs.map(m => headers.map(h => `"${String(m[h] ?? '').replace(/"/g, '""')}"`).join(','));
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob(['\uFEFF' + [headers.join(','), ...rows].join('\n')], { type: 'text/csv;charset=utf-8;' }));
+      a.download = `finanzas_pareja_${hoyISO()}.csv`;
+      a.click();
+    }
+
+    function desbloquearAppPro(email, nombre) {
+      document.getElementById('paywall-gate')?.classList.add('hidden');
+      const e = document.getElementById('auto-email'); const n = document.getElementById('auto-nombre');
+      if (e && email && !e.value) e.value = email;
+      if (n && nombre && !n.value) n.value = nombre;
+    }
+    async function verificarAccesoPago(e) {
+      e.preventDefault();
+      const email = (document.getElementById('gate-email').value || '').trim().toLowerCase();
+      const btn = document.getElementById('btn-verificar-pago');
+      const msg = document.getElementById('gate-msg');
+      const noPag = document.getElementById('gate-no-pagado');
+      btn.disabled = true; btn.textContent = '⏳ Verificando...';
+      msg.classList.remove('hidden'); msg.textContent = 'Consultando BD_CLIENTE...';
+      noPag?.classList.add('hidden');
+      try {
+        const res = await jsonp(APPS_SCRIPT_DEFAULT + '?action=verificar_cliente&email=' + encodeURIComponent(email));
+        if (res && res.ok && res.autorizado) {
+          localStorage.setItem(KEY_VERIFIED_EMAIL, res.email || email);
+          localStorage.setItem(KEY_VERIFIED_NAME, res.nombre || '');
+          msg.className = 'text-xs font-bold text-center text-un-teal';
+          msg.textContent = `✅ ¡Bienvenidos! Acceso confirmado.`;
+          setTimeout(() => desbloquearAppPro(res.email || email, res.nombre || ''), 450);
+        } else {
+          msg.className = 'text-xs font-bold text-center text-un-coral';
+          msg.textContent = '❌ Correo no encontrado en compradores.';
+          noPag?.classList.remove('hidden');
+        }
+      } catch (err) {
+        msg.textContent = '⚠️ ' + err.message;
+      } finally {
+        btn.disabled = false; btn.textContent = '🔓 Verificar acceso y entrar';
+      }
+    }
+
+    function initPaywall() {
+      if (!requirePayment) return;
+      const se = (localStorage.getItem(KEY_VERIFIED_EMAIL) || '').trim();
+      const sn = (localStorage.getItem(KEY_VERIFIED_NAME) || '').trim();
+      if (se) desbloquearAppPro(se, sn);
+    }
+
+    function renderTodo() {
+      document.getElementById('lbl-mes-actual').textContent = mesCursor.toLocaleDateString('es-PE', { month: 'short', year: 'numeric' });
+      actualizarSyncBadge();
+      renderResumen();
+      renderMovs();
+      renderMetas();
+      renderTarjetas();
+    }
+
+    Object.assign(window, {
+      cambiarMes, setTab, renderMovs, eliminarMov,
+      actualizarMeta, agregarMeta, actualizarTC, agregarTarjeta,
+      setTipoForm, abrirModalRegistro, cerrarModalRegistro, guardarMovimiento,
+      activarSheetAutomatico, subirTodosAlSheet, sincronizarDesdeSheet, exportarCSV, verificarAccesoPago
+    });
+
+    document.getElementById('modal-registro').addEventListener('click', e => { if (e.target.id === 'modal-registro') cerrarModalRegistro(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') cerrarModalRegistro(); });
+    initPaywall();
+    renderTodo();
+  })();</script></body></html>
