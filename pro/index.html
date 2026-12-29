@@ -1388,53 +1388,18 @@
       return '•';
     }
 
-    // Datos de ejemplo 100% genéricos y ficticios (solo para vista demo)
+    // Datos iniciales en limpio (0 movimientos) para demo, acceso y pro
     const DEMO_DATA = (() => {
-      const MOLDE = [
-        ['INGRESO', 3500, 1,  'Sueldo mensual (Ejemplo)',    'TRANSFERENCIA', 'SUELDO'],
-        ['INGRESO', 500,  10, 'Ingreso extra (Ejemplo)',     'YAPE',          'FREELO'],
-        ['EGRESO',  900,  2,  'Alquiler mensual',            'TRANSFERENCIA', 'GASTOS_FIJOS'],
-        ['EGRESO',  320,  5,  'Supermercado (Ejemplo)',      'TC INTERBANK',  'GASTOS_FIJOS'],
-        ['EGRESO',  150,  7,  'Servicios básicos',           'BBVA/PLIN',     'GASTOS_FIJOS'],
-        ['EGRESO',  140,  11, 'Restaurante (Ejemplo)',       'TC BCP',        'DIVERSIÓN'],
-        ['EGRESO',  160,  14, 'Compras personales',          'TC BBVA',       'GASTOS_PERSONALES'],
-        ['EGRESO',  110,  16, 'Curso online (Ejemplo)',      'TC INTERBANK',  'EDUCACIÓN'],
-        ['EGRESO',  75,   18, 'Salud y bienestar',           'YAPE',          'SALUD'],
-        ['EGRESO',  55,   20, 'Café y snacks (Ejemplo)',     'YAPE',          'ANTOJOS'],
-        ['EGRESO',  45,   22, 'Comercio ejemplo 1',          'YAPE',          'SIN ASIGNAR'],
-        ['EGRESO',  400,  3,  'Fondo de emergencia',         'TRANSFERENCIA', 'AHORRA'],
-        ['EGRESO',  600,  6,  'Ahorro / Inversión mensual',  'TRANSFERENCIA', 'INVERSION']
-      ];
       const PSTO = [
         ['GASTOS_FIJOS', 38], ['GASTOS_PERSONALES', 12], ['DIVERSIÓN', 10],
         ['EDUCACIÓN', 6], ['SALUD', 5], ['ANTOJOS', 4], ['AHORRA', 10], ['INVERSION', 15]
       ];
       const BASE = 4000;
-      const hoy = new Date();
-      const transacciones = [], presupuestos = [];
-      [2, 1, 0].forEach((atras, m) => {
-        const d = new Date(hoy.getFullYear(), hoy.getMonth() - atras, 1);
-        const y = d.getFullYear(), mm = String(d.getMonth() + 1).padStart(2, '0'), periodo = `${y}${mm}`;
-        const factor = [0.95, 1.03, 0.98][m];
-        MOLDE.forEach(([tipo, monto, dia, desc, cuenta, cat], i) => {
-          const fijo = ['SUELDO', 'AHORRA', 'INVERSION'].includes(cat);
-          const valor = Math.round((fijo ? monto : monto * factor) * 100) / 100;
-          const diaReal = atras === 0 ? Math.min(dia, Math.max(1, hoy.getDate())) : Math.min(dia, 28);
-          transacciones.push({
-            id: `D${m}-${i}`, fila: transacciones.length + 2, tipo_mov: tipo, monto: valor,
-            fecha: `${y}-${mm}-${String(diaReal).padStart(2, '0')}`, descripcion: desc, cuenta, categoria: cat,
-            montoCascada: tipo === 'INGRESO' ? valor : -valor, anio: String(y), periodo
-          });
-        });
-        PSTO.forEach(([cat, pct]) => presupuestos.push({ periodo, categoria: cat, porcentaje: pct / 100, presupuesto: Math.round(BASE * pct / 100) }));
-      });
       return {
-        transacciones,
-        presupuestos,
+        transacciones: [],
+        presupuestos: [],
         tarjetas: TARJETAS,
-        gastosFrecuentes: [
-          { fila: 2, textoBuscar: 'SUPERMERCADO', descripcionNueva: 'Supermercado', categoria: 'GASTOS_FIJOS', cuenta: '' }
-        ],
+        gastosFrecuentes: [],
         opciones: {
           categorias: ['GASTOS_FIJOS', 'GASTOS_PERSONALES', 'DIVERSIÓN', 'EDUCACIÓN', 'AHORRA', 'INVERSION', 'SALUD', 'ANTOJOS', 'SUELDO', 'FREELO'],
           cuentas: ['YAPE', 'IBK/PLIN', 'BBVA/PLIN', 'TC BCP', 'TC INTERBANK', 'TC SCOTIABANK', 'TC BBVA', 'TRANSFERENCIA', 'EFECTIVO'],
@@ -1505,7 +1470,8 @@
           .obtenerDatosFinancieros();
       } else if (window.__FP_EMPTY_MODE) {
         let _savedPro = null;
-        try { _savedPro = JSON.parse(localStorage.getItem('da_fp_v3_pro_db') || 'null'); } catch (_) {}
+        const _lsKey = window.__FP_DB_KEY || 'da_fp_v3_pro_db';
+        try { _savedPro = JSON.parse(localStorage.getItem(_lsKey) || 'null'); } catch (_) {}
         const _emptyDb = {
           transacciones: (_savedPro && Array.isArray(_savedPro.transacciones)) ? _savedPro.transacciones : [],
           presupuestos: (_savedPro && Array.isArray(_savedPro.presupuestos)) ? _savedPro.presupuestos : [],
@@ -3420,11 +3386,12 @@
     (function () {
       const APPS_SCRIPT_AUTH = "https://script.google.com/macros/s/AKfycbzPzfZOT0Dm_JD_in-6LfTlgbdr-eYYiko0SuAOlBtFbfAi5SY8N5YOq80Pm13KnLVMqQ/exec";
       const REQUIRE_PAYMENT = true;
-      window.__FP_EMPTY_MODE = REQUIRE_PAYMENT;
+      window.__FP_EMPTY_MODE = true;
+      window.__FP_DB_KEY = REQUIRE_PAYMENT ? 'da_fp_v3_pro_db' : 'da_fp_v3_demo_db';
 
       function persistirProLocal() {
         if (!window.__FP_EMPTY_MODE || typeof DB === 'undefined') return;
-        try { localStorage.setItem('da_fp_v3_pro_db', JSON.stringify(DB)); } catch (_) {}
+        try { localStorage.setItem(window.__FP_DB_KEY, JSON.stringify(DB)); } catch (_) {}
       }
 
       const KEY_SCRIPT = 'da_fp_user_apps_script_url';
