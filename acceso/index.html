@@ -296,6 +296,10 @@
           <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M12 3v9l6 4"/></svg>
           Presupuesto
         </button>
+        <button id="btn-dashboard" onclick="cambiarPestaña('dashboard')" class="nav-pill">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+          Ver Dashboard
+        </button>
       </nav>
 
       <!-- Utilities -->
@@ -324,26 +328,32 @@
   <div id="save-toast" role="status" aria-live="polite" class="hidden"></div>
 
   <!-- ================= MOBILE BOTTOM NAV ================= -->
-  <nav id="nav-movil" class="lg:hidden fixed bottom-0 inset-x-0 z-40 grid grid-cols-5 bg-surface-card/95 backdrop-blur-md border-t border-surface-border" style="padding-bottom: env(safe-area-inset-bottom);">
-    <button data-tab="inicio" onclick="cambiarPestaña('inicio')" class="tab-m">
+  <nav id="nav-movil" class="lg:hidden fixed bottom-0 inset-x-0 z-40 grid grid-cols-6 bg-surface-card/95 backdrop-blur-md border-t border-surface-border px-1" style="padding-bottom: env(safe-area-inset-bottom);">
+    <button data-tab="inicio" onclick="cambiarPestaña('inicio')" class="tab-m !text-[9.5px]">
       <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/></svg>
       Inicio
     </button>
-    <button data-tab="analisis" onclick="cambiarPestaña('analisis')" class="tab-m">
+    <button data-tab="analisis" onclick="cambiarPestaña('analisis')" class="tab-m !text-[9.5px]">
       <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M7 14l4-4 3 3 5-6"/></svg>
       Análisis
     </button>
-    <button onclick="abrirRegistro('EGRESO')" class="tab-m" aria-label="Registrar movimiento rápido">
-      <span class="w-12 h-12 -mt-6 rounded-full bg-accent text-accent-fg text-2xl font-bold flex items-center justify-center shadow-lg ring-4 ring-surface-bg active:scale-95 transition">+</span>
+    <button onclick="abrirRegistro('EGRESO')" class="tab-m !text-[9.5px]" aria-label="Registrar movimiento rápido">
+      <span class="w-12 h-12 -mt-6 rounded-full bg-accent text-accent-fg flex items-center justify-center shadow-lg ring-4 ring-surface-bg active:scale-95 transition">
+        <svg class="w-6 h-6 block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+      </span>
       <span class="text-ink-primary font-bold">Registrar</span>
     </button>
-    <button data-tab="tarjetas" onclick="cambiarPestaña('tarjetas')" class="tab-m">
+    <button data-tab="tarjetas" onclick="cambiarPestaña('tarjetas')" class="tab-m !text-[9.5px]">
       <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20"/></svg>
       Tarjetas
     </button>
-    <button data-tab="presupuesto" onclick="cambiarPestaña('presupuesto')" class="tab-m">
+    <button data-tab="presupuesto" onclick="cambiarPestaña('presupuesto')" class="tab-m !text-[9.5px]">
       <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 3v9l6 4"/></svg>
       Presup.
+    </button>
+    <button data-tab="dashboard" onclick="cambiarPestaña('dashboard')" class="tab-m !text-[9.5px]">
+      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+      Dashboard
     </button>
   </nav>
 
@@ -804,6 +814,97 @@
             <div class="h-64"><canvas id="chartPptoDona"></canvas></div>
           </div>
         </div>
+      </div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- VISTA 5: VER DASHBOARD (CALENDARIO VISUAL ESTILO PLANIFICADOR V2) -->
+    <!-- ================================================================== -->
+    <section id="vista-dashboard" class="hidden space-y-5">
+      <!-- Barra superior estilo Planificador v2 -->
+      <div class="bg-[#0F1D3A] text-white rounded-3xl p-4 sm:p-5 shadow-sm flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-10 h-10 rounded-2xl bg-accent/20 border border-accent/40 text-accent flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+          </div>
+          <div class="min-w-0">
+            <div class="text-sm sm:text-base font-extrabold tracking-tight truncate">Finanzas V3 · Ver Dashboard</div>
+            <div class="text-[11px] text-slate-300 truncate">Calendario visual de gastos, ingresos y ahorros día por día</div>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 flex-wrap">
+          <button type="button" onclick="abrirRegistro('EGRESO')" class="px-3.5 py-2 rounded-full bg-accent text-accent-fg text-xs font-extrabold hover:opacity-90 transition">+ Nuevo</button>
+          <button type="button" onclick="revisarCambios(true)" class="px-3.5 py-2 rounded-full bg-white/10 hover:bg-white/20 text-white text-xs font-bold transition">↻ Recargar</button>
+        </div>
+      </div>
+
+      <!-- 4 KPI Cards estilo Planificador v2 -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+        <div class="bg-surface-card rounded-2xl border border-surface-border p-4">
+          <div class="text-[11px] font-semibold text-ink-muted">Movimientos del mes</div>
+          <div id="dash-kpi-movs" class="text-2xl font-extrabold num mt-1">0</div>
+        </div>
+        <div class="bg-surface-card rounded-2xl border border-surface-border p-4">
+          <div class="text-[11px] font-semibold text-ink-muted">Días con actividad</div>
+          <div id="dash-kpi-dias" class="text-2xl font-extrabold num mt-1">0</div>
+        </div>
+        <div class="bg-surface-card rounded-2xl border border-surface-border p-4">
+          <div class="text-[11px] font-semibold text-ink-muted">Día de mayor gasto</div>
+          <div id="dash-kpi-pico" class="text-lg sm:text-xl font-extrabold text-sem-neg num mt-1">—</div>
+        </div>
+        <div class="bg-surface-card rounded-2xl border border-surface-border p-4">
+          <div class="text-[11px] font-semibold text-ink-muted">Balance neto</div>
+          <div id="dash-kpi-neto" class="text-lg sm:text-xl font-extrabold text-sem-pos num mt-1">S/ 0</div>
+        </div>
+      </div>
+
+      <!-- Controles del calendario y filtros por tipo/categoría -->
+      <div class="bg-surface-card rounded-3xl border border-surface-border p-4 sm:p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-1.5 bg-surface-subtle p-1 rounded-full border border-surface-border">
+            <button type="button" onclick="dashMoverMes(-1)" class="w-8 h-8 rounded-full hover:bg-surface-card text-ink-muted hover:text-ink-primary font-bold text-xs flex items-center justify-center" aria-label="Mes anterior">◀</button>
+            <button type="button" onclick="dashIrHoy()" class="px-2.5 py-1 rounded-full hover:bg-surface-card text-xs font-bold">Hoy</button>
+            <button type="button" onclick="dashMoverMes(1)" class="w-8 h-8 rounded-full hover:bg-surface-card text-ink-muted hover:text-ink-primary font-bold text-xs flex items-center justify-center" aria-label="Mes siguiente">▶</button>
+          </div>
+          <h2 id="dash-mes-titulo" class="text-base sm:text-lg font-extrabold capitalize tracking-tight">—</h2>
+          <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+            <button type="button" data-df="ALL" onclick="dashSetFiltro('ALL')" class="df-btn q-chip activo !py-1.5 !px-3 !text-[11px]">Todos</button>
+            <button type="button" data-df="EGRESO" onclick="dashSetFiltro('EGRESO')" class="df-btn q-chip !py-1.5 !px-3 !text-[11px]">Gastos</button>
+            <button type="button" data-df="INGRESO" onclick="dashSetFiltro('INGRESO')" class="df-btn q-chip !py-1.5 !px-3 !text-[11px]">Ingresos</button>
+            <button type="button" data-df="AHORRO" onclick="dashSetFiltro('AHORRO')" class="df-btn q-chip !py-1.5 !px-3 !text-[11px]">Ahorro/Inv</button>
+          </div>
+        </div>
+
+        <!-- Leyenda de colores -->
+        <div class="flex flex-wrap items-center gap-3 text-[11px] font-semibold text-ink-muted">
+          <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span> Ingresos</span>
+          <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span> Gastos</span>
+          <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-sky-500"></span> Ahorro / Inversión</span>
+          <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span> Transferencia</span>
+          <span class="ml-auto hidden sm:inline">Toca cualquier día para ver el detalle</span>
+        </div>
+
+        <!-- Grilla del Calendario (Lun - Dom) -->
+        <div class="overflow-x-auto">
+          <div class="min-w-[600px]">
+            <div class="grid grid-cols-7 gap-1.5 text-center text-[11px] font-extrabold text-ink-muted uppercase tracking-wider pb-2 border-b border-surface-border">
+              <div>Lun</div><div>Mar</div><div>Mié</div><div>Jue</div><div>Vie</div><div>Sáb</div><div>Dom</div>
+            </div>
+            <div id="dash-cal-grid" class="grid grid-cols-7 gap-1.5 pt-2"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Detalle del día seleccionado -->
+      <div class="bg-surface-card rounded-3xl border border-surface-border p-4 sm:p-5 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 id="dash-dia-titulo" class="text-sm font-extrabold tracking-tight">Detalle del día</h3>
+            <p id="dash-dia-sub" class="text-xs text-ink-muted">Selecciona un día en el calendario para inspeccionar sus movimientos</p>
+          </div>
+          <button type="button" id="dash-btn-add-dia" onclick="dashAgregarEnDia()" class="hidden px-3.5 py-1.5 rounded-full bg-accent text-accent-fg text-xs font-bold hover:opacity-90 transition">+ Agregar en este día</button>
+        </div>
+        <div id="dash-dia-lista" class="divide-y divide-surface-border"></div>
       </div>
     </section>
   </main>
@@ -3155,7 +3256,6 @@
       </div>
 
       <div class="p-5 space-y-4">
-        <!-- Paso 1: Carpeta V3.0.0 y copia propia -->
         <div class="p-4 rounded-2xl bg-surface-subtle/60 border border-surface-border space-y-3">
           <div>
             <span class="inline-block text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full bg-accent/15 text-accent">Paso 1 · Tu copia 100% privada</span>
@@ -3167,7 +3267,6 @@
           </div>
         </div>
 
-        <!-- Paso 2: Video tutorial -->
         <div class="p-4 rounded-2xl bg-surface-subtle/60 border border-surface-border space-y-2.5">
           <div>
             <span class="inline-block text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full bg-sem-info/15 text-sem-info">Paso 2 · Video Tutorial</span>
@@ -3179,7 +3278,6 @@
           </div>
         </div>
 
-        <!-- Estado de Sheet vinculado (si el usuario vinculó el suyo propio) -->
         <div id="mi-sheet-conectado" class="hidden p-3.5 rounded-2xl bg-accent/10 border border-accent/30 flex flex-wrap items-center justify-between gap-2 text-xs">
           <div class="min-w-0">
             <div class="font-extrabold text-accent">🟢 Tu Google Sheet propio está vinculado</div>
@@ -3188,7 +3286,6 @@
           <a id="link-mi-sheet" href="#" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-accent text-accent-fg text-xs font-extrabold hover:opacity-90 transition shrink-0">📊 Abrir mi Sheet ↗</a>
         </div>
 
-        <!-- Paso 3: Vincular tu propio Sheet / Apps Script -->
         <details class="ayuda pt-2 border-t border-surface-border">
           <summary>⚙️ Paso 3 (opcional): Vincular tu propio Google Sheet y conector /exec</summary>
           <div class="caja space-y-2.5">
@@ -3209,7 +3306,6 @@
           </div>
         </details>
 
-        <!-- Utilidades rápidas -->
         <div class="grid grid-cols-2 gap-2 pt-2 border-t border-surface-border">
           <button type="button" onclick="exportarCSVWeb()" class="py-2.5 px-3 rounded-2xl bg-surface-subtle hover:bg-surface-border/60 border border-surface-border text-xs font-bold transition">📥 Exportar CSV</button>
           <button type="button" onclick="restaurarDemoWeb()" class="py-2.5 px-3 rounded-2xl bg-surface-subtle hover:bg-surface-border/60 border border-surface-border text-xs font-bold transition">🧪 Ver datos demo</button>
@@ -3217,7 +3313,7 @@
       </div>
     </div>
   </div>
-  <!-- ================= PUENTE WEB (BD_CLIENTE + VINCULAR SHEET PROPIO) ================= -->
+  <!-- ================= PUENTE WEB (BD_CLIENTE + VINCULAR SHEET + VER DASHBOARD) ================= -->
   <script>
     (function () {
       const APPS_SCRIPT_AUTH = "https://script.google.com/macros/s/AKfycbzPzfZOT0Dm_JD_in-6LfTlgbdr-eYYiko0SuAOlBtFbfAi5SY8N5YOq80Pm13KnLVMqQ/exec";
@@ -3230,12 +3326,197 @@
       const KEY_VERIFIED_EMAIL = 'da_fp_pro_verified_email';
       const KEY_VERIFIED_NAME = 'da_fp_pro_verified_name';
 
-      function getUserScriptUrl() {
-        return (localStorage.getItem(KEY_SCRIPT) || '').trim();
+      // ---------- VER DASHBOARD (CALENDARIO VISUAL ESTILO PLANIFICADOR V2) ----------
+      let dashCursor = new Date(new Date().getFullYear(), new Date().getMonth(), 1);
+      let dashFiltro = 'ALL';
+      let dashDiaSel = null;
+
+      function dashTipoTag(t) {
+        const cat = String(t.categoria || '').toUpperCase();
+        if (t.tipo_mov === 'INGRESO') return 'INGRESO';
+        if (t.tipo_mov === 'TRANSFERENCIA') return 'TRANSFERENCIA';
+        if (cat.startsWith('AHORR') || cat.includes('INVERS')) return 'AHORRO';
+        return 'EGRESO';
       }
-      function getUserSheetId() {
-        return (localStorage.getItem(KEY_SHEET_ID) || '').trim();
+
+      function dashPillClass(tag) {
+        if (tag === 'INGRESO') return 'bg-emerald-500/90 text-white';
+        if (tag === 'AHORRO') return 'bg-sky-500/90 text-white';
+        if (tag === 'TRANSFERENCIA') return 'bg-amber-500/90 text-white';
+        return 'bg-rose-500/90 text-white';
       }
+
+      function renderDashboardCalendario() {
+        const grid = document.getElementById('dash-cal-grid');
+        if (!grid || typeof DB === 'undefined') return;
+
+        const y = dashCursor.getFullYear();
+        const m = dashCursor.getMonth();
+        const ym = y + '-' + String(m + 1).padStart(2, '0');
+        const mesNombre = dashCursor.toLocaleDateString('es-PE', { month: 'long', year: 'numeric' });
+        const tit = document.getElementById('dash-mes-titulo');
+        if (tit) tit.textContent = mesNombre;
+
+        const movsMes = (DB.transacciones || []).filter(t => String(t.fecha || '').startsWith(ym));
+        const filtrados = movsMes.filter(t => dashFiltro === 'ALL' ? true : dashTipoTag(t) === dashFiltro);
+
+        // KPIs del mes
+        let ing = 0, gas = 0;
+        const porDia = {};
+        const gastoPorDia = {};
+        filtrados.forEach(t => {
+          const d = String(t.fecha || '').slice(0, 10);
+          if (!porDia[d]) porDia[d] = [];
+          porDia[d].push(t);
+          const tag = dashTipoTag(t);
+          if (tag === 'INGRESO') ing += Number(t.monto) || 0;
+          else if (tag === 'EGRESO') {
+            gas += Number(t.monto) || 0;
+            gastoPorDia[d] = (gastoPorDia[d] || 0) + (Number(t.monto) || 0);
+          }
+        });
+
+        let picoDia = null, picoMonto = 0;
+        Object.entries(gastoPorDia).forEach(([d, v]) => { if (v > picoMonto) { picoMonto = v; picoDia = d; } });
+
+        const elMovs = document.getElementById('dash-kpi-movs');
+        const elDias = document.getElementById('dash-kpi-dias');
+        const elPico = document.getElementById('dash-kpi-pico');
+        const elNeto = document.getElementById('dash-kpi-neto');
+        if (elMovs) elMovs.textContent = String(filtrados.length);
+        if (elDias) elDias.textContent = String(Object.keys(porDia).length);
+        if (elPico) elPico.textContent = picoDia ? ('Día ' + Number(picoDia.slice(8, 10)) + ' · S/ ' + Math.round(picoMonto).toLocaleString('es-PE')) : '—';
+        if (elNeto) {
+          const neto = ing - gas;
+          elNeto.textContent = (neto >= 0 ? 'S/ ' : '-S/ ') + Math.round(Math.abs(neto)).toLocaleString('es-PE');
+          elNeto.className = 'text-lg sm:text-xl font-extrabold num mt-1 ' + (neto >= 0 ? 'text-sem-pos' : 'text-sem-neg');
+        }
+
+        // Grilla Lun-Dom
+        const primerDia = new Date(y, m, 1);
+        const offset = (primerDia.getDay() + 6) % 7; // Lunes = 0
+        const diasEnMes = new Date(y, m + 1, 0).getDate();
+        const hoyStr = iso(new Date());
+
+        let html = '';
+        for (let i = 0; i < offset; i++) {
+          html += '<div class="min-h-[86px] rounded-2xl bg-surface-subtle/35 border border-transparent"></div>';
+        }
+        for (let dia = 1; dia <= diasEnMes; dia++) {
+          const fechaStr = ym + '-' + String(dia).padStart(2, '0');
+          const lista = porDia[fechaStr] || [];
+          const esHoy = fechaStr === hoyStr;
+          const esSel = fechaStr === dashDiaSel;
+          const pills = lista.slice(0, 3).map(t => {
+            const tag = dashTipoTag(t);
+            const signo = tag === 'INGRESO' ? '+' : '-';
+            const label = escHtml(String(t.descripcion || t.categoria || '').slice(0, 12));
+            return '<div class="px-1.5 py-0.5 rounded-md text-[10px] font-bold truncate ' + dashPillClass(tag) + '">' + signo + 'S/' + Math.round(t.monto) + ' ' + label + '</div>';
+          }).join('');
+          const extra = lista.length > 3 ? '<div class="text-[9.5px] font-bold text-ink-muted pl-1">+' + (lista.length - 3) + ' más</div>' : '';
+
+          html += '<button type="button" onclick="dashSeleccionarDia(\'' + fechaStr + '\')" class="min-h-[86px] p-1.5 rounded-2xl border text-left flex flex-col gap-1 transition ' +
+            (esSel ? 'border-accent ring-2 ring-accent/25 bg-accent/5' : (esHoy ? 'border-accent/60 bg-surface-subtle/70' : 'border-surface-border bg-surface-card hover:border-accent/50')) + '">' +
+            '<div class="flex items-center justify-between w-full">' +
+              '<span class="text-[11px] font-extrabold num ' + (esHoy ? 'px-1.5 py-0.5 rounded-full bg-accent text-accent-fg' : 'text-ink-primary') + '">' + dia + '</span>' +
+              (lista.length ? '<span class="text-[9.5px] font-bold text-ink-muted num">' + lista.length + '</span>' : '') +
+            '</div>' +
+            '<div class="space-y-0.5 w-full overflow-hidden">' + pills + extra + '</div>' +
+          '</button>';
+        }
+        grid.innerHTML = html;
+
+        if (!dashDiaSel || !dashDiaSel.startsWith(ym)) {
+          const diasConMov = Object.keys(porDia).sort().reverse();
+          dashDiaSel = diasConMov[0] || (hoyStr.startsWith(ym) ? hoyStr : (ym + '-01'));
+        }
+        renderDashboardDiaDetalle(porDia[dashDiaSel] || []);
+      }
+
+      function renderDashboardDiaDetalle(lista) {
+        const tit = document.getElementById('dash-dia-titulo');
+        const sub = document.getElementById('dash-dia-sub');
+        const cont = document.getElementById('dash-dia-lista');
+        const btnAdd = document.getElementById('dash-btn-add-dia');
+        if (!cont) return;
+        if (dashDiaSel) {
+          const [yy, mm, dd] = dashDiaSel.split('-').map(Number);
+          const dObj = new Date(yy, mm - 1, dd);
+          if (tit) tit.textContent = 'Movimientos del ' + dObj.toLocaleDateString('es-PE', { weekday: 'long', day: 'numeric', month: 'long' });
+          if (btnAdd) btnAdd.classList.remove('hidden');
+        }
+        if (sub) sub.textContent = lista.length ? (lista.length + ' movimiento(s) · toca cualquiera para editar') : 'No hay movimientos registrados en este día';
+        if (!lista.length) {
+          cont.innerHTML = '<div class="py-4 text-xs text-ink-muted text-center">Sin movimientos este día.</div>';
+          return;
+        }
+        cont.innerHTML = lista.map(t => {
+          const tag = dashTipoTag(t);
+          const colorTxt = tag === 'INGRESO' ? 'text-sem-pos' : (tag === 'AHORRO' ? 'text-sem-info' : 'text-sem-neg');
+          const signo = tag === 'INGRESO' ? '+' : '-';
+          return '<div onclick="abrirEditar(' + t.fila + ')" class="py-2.5 flex items-center justify-between gap-3 cursor-pointer hover:bg-surface-subtle/50 rounded-xl px-2 -mx-2 transition">' +
+            '<div class="min-w-0">' +
+              '<div class="text-xs font-bold truncate">' + iconoCategoria(t.categoria) + ' ' + escHtml(t.descripcion || t.categoria) + '</div>' +
+              '<div class="text-[11px] text-ink-muted truncate">' + escHtml(t.categoria) + ' · ' + escHtml(t.cuenta) + '</div>' +
+            '</div>' +
+            '<div class="text-xs font-extrabold num shrink-0 ' + colorTxt + '">' + signo + fmtSolesDec(t.monto) + '</div>' +
+          '</div>';
+        }).join('');
+      }
+
+      function dashMoverMes(delta) {
+        dashCursor = new Date(dashCursor.getFullYear(), dashCursor.getMonth() + delta, 1);
+        dashDiaSel = null;
+        renderDashboardCalendario();
+      }
+      function dashIrHoy() {
+        const h = new Date();
+        dashCursor = new Date(h.getFullYear(), h.getMonth(), 1);
+        dashDiaSel = iso(h);
+        renderDashboardCalendario();
+      }
+      function dashSetFiltro(f) {
+        dashFiltro = f;
+        document.querySelectorAll('.df-btn').forEach(b => b.classList.toggle('activo', b.dataset.df === f));
+        renderDashboardCalendario();
+      }
+      function dashSeleccionarDia(fechaStr) {
+        dashDiaSel = fechaStr;
+        renderDashboardCalendario();
+      }
+      function dashAgregarEnDia() {
+        abrirRegistro('EGRESO');
+        const f = document.getElementById('rg-fecha');
+        if (f && dashDiaSel) f.value = dashDiaSel;
+      }
+
+      // Hook cambiarPestaña para incluir 'dashboard'
+      const _origCambiarPestana = window.cambiarPestaña;
+      window.cambiarPestaña = function (nombre) {
+        ['inicio', 'analisis', 'tarjetas', 'presupuesto', 'dashboard'].forEach(v => {
+          const sec = document.getElementById('vista-' + v);
+          if (sec) sec.classList.toggle('hidden', v !== nombre);
+          const btn = document.getElementById('btn-' + v);
+          if (btn) btn.classList.toggle('activo', v === nombre);
+        });
+        document.querySelectorAll('#nav-movil .tab-m[data-tab]').forEach(b => b.classList.toggle('activo', b.dataset.tab === nombre));
+        window.scrollTo(0, 0);
+        if (typeof charts !== 'undefined') Object.values(charts).forEach(c => c && c.resize && c.resize());
+        if (nombre === 'tarjetas' && typeof renderCiclo === 'function') renderCiclo();
+        if (nombre === 'dashboard') renderDashboardCalendario();
+      };
+
+      const _origRefrescarVistas = window.refrescarVistas;
+      if (typeof _origRefrescarVistas === 'function') {
+        window.refrescarVistas = function () {
+          _origRefrescarVistas();
+          renderDashboardCalendario();
+        };
+      }
+
+      // ---------- CONECTOR WEB / SHEET PROPIO / PAYWALL ----------
+      function getUserScriptUrl() { return (localStorage.getItem(KEY_SCRIPT) || '').trim(); }
+      function getUserSheetId() { return (localStorage.getItem(KEY_SHEET_ID) || '').trim(); }
 
       function jsonp(url) {
         return new Promise((resolve, reject) => {
@@ -3351,6 +3632,7 @@
                 opciones: opciones,
                 plantillaPsto: DB.plantillaPsto || DEMO_DATA.plantillaPsto
               });
+              renderDashboardCalendario();
             }
             if (mostrarAviso) {
               setSyncMsg('✅ Sincronizado con "' + (res.spreadsheetName || 'tu Sheet') + '" (' + tx.length + ' movs).', 'ok');
@@ -3421,11 +3703,11 @@
 
       function restaurarDemoWeb() {
         inicializarDashboard(DEMO_DATA);
+        renderDashboardCalendario();
         cerrarModalSheet();
         mostrarToast('✓ Vista previa con datos demo cargada');
       }
 
-      // Hook revisarCambios para abrir modal o sincronizar con el Sheet propio del cliente
       const _origRevisarCambios = window.revisarCambios;
       window.revisarCambios = function (forzar) {
         if (hayGAS()) return _origRevisarCambios(forzar);
@@ -3435,7 +3717,6 @@
         }
       };
 
-      // Hook rgGuardar para enviar al Sheet propio del cliente si vinculó su /exec
       const _origRgGuardar = window.rgGuardar;
       window.rgGuardar = function () {
         const prevLen = (DB && DB.transacciones) ? DB.transacciones.length : 0;
@@ -3457,9 +3738,9 @@
           });
           guardarCache(DB);
         }
+        renderDashboardCalendario();
       };
 
-      // Paywall BD_CLIENTE (activo solo en /pro/)
       function desbloquearAppPro() {
         const gate = document.getElementById('paywall-gate');
         if (gate) gate.classList.add('hidden');
@@ -3502,6 +3783,7 @@
 
       function initWebBridge() {
         actualizarUISheetWeb();
+        renderDashboardCalendario();
         if (REQUIRE_PAYMENT) {
           const savedEmail = (localStorage.getItem(KEY_VERIFIED_EMAIL) || '').trim();
           if (savedEmail) desbloquearAppPro();
@@ -3511,13 +3793,14 @@
         }
       }
 
-      window.addEventListener('load', () => setTimeout(initWebBridge, 80));
+      window.addEventListener('load', () => setTimeout(initWebBridge, 100));
       document.addEventListener('keydown', (e) => { if (e.key === 'Escape') cerrarModalSheet(); });
 
       Object.assign(window, {
         abrirModalSheet, cerrarModalSheet,
         sincronizarDesdeSheetWeb, subirTodosAlSheetWeb, guardarSheetPropioWeb,
-        guardarConexionSheetWeb, exportarCSVWeb, restaurarDemoWeb, verificarAccesoPago
+        guardarConexionSheetWeb, exportarCSVWeb, restaurarDemoWeb, verificarAccesoPago,
+        dashMoverMes, dashIrHoy, dashSetFiltro, dashSeleccionarDia, dashAgregarEnDia
       });
     })();
   </script>
