@@ -1461,6 +1461,18 @@
             else actualizarStatus();
           })
           .obtenerDatosFinancieros();
+      } else if (window.__FP_EMPTY_MODE) {
+        let _savedPro = null;
+        try { _savedPro = JSON.parse(localStorage.getItem('da_fp_v3_pro_db') || 'null'); } catch (_) {}
+        const _emptyDb = {
+          transacciones: (_savedPro && Array.isArray(_savedPro.transacciones)) ? _savedPro.transacciones : [],
+          presupuestos: (_savedPro && Array.isArray(_savedPro.presupuestos)) ? _savedPro.presupuestos : [],
+          tarjetas: (_savedPro && Array.isArray(_savedPro.tarjetas) && _savedPro.tarjetas.length) ? _savedPro.tarjetas : TARJETAS,
+          gastosFrecuentes: (_savedPro && Array.isArray(_savedPro.gastosFrecuentes)) ? _savedPro.gastosFrecuentes : [],
+          opciones: (_savedPro && _savedPro.opciones) ? _savedPro.opciones : DEMO_DATA.opciones,
+          plantillaPsto: (_savedPro && _savedPro.plantillaPsto) ? _savedPro.plantillaPsto : DEMO_DATA.plantillaPsto
+        };
+        inicializarDashboard(_emptyDb);
       } else {
         inicializarDashboard(DEMO_DATA);
       }
@@ -1487,7 +1499,7 @@
     function inicializarDashboard(data, desdeCache) {
       if (data && data !== DEMO_DATA && !desdeCache) revisarDiag(data);
       if (data && Array.isArray(data.tarjetas) && data.tarjetas.length) TARJETAS = data.tarjetas;
-      DB = (data && data.transacciones && data.transacciones.length > 0) ? data : DEMO_DATA;
+      DB = (data && Array.isArray(data.transacciones) && (data.transacciones.length > 0 || window.__FP_EMPTY_MODE)) ? data : DEMO_DATA;
       if (!desdeCache && DB !== DEMO_DATA) guardarCache(DB);
 
       actualizarCatalogos();
@@ -1513,9 +1525,9 @@
 
     function actualizarStatus() {
       const h = _ultimaSync.toLocaleTimeString('es-PE', { hour: '2-digit', minute: '2-digit' });
-      document.getElementById('data-status').textContent = DB === DEMO_DATA
-        ? 'Vista previa · Datos demo'
-        : `${DB.transacciones.length} movs · sync ${h}`;
+      document.getElementById('data-status').textContent = window.__FP_EMPTY_MODE
+        ? (DB.transacciones.length ? `${DB.transacciones.length} movs · guardado` : 'Listo · 0 movimientos')
+        : (DB === DEMO_DATA ? 'Vista previa · Datos demo' : `${DB.transacciones.length} movs · sync ${h}`);
     }
 
     function iniciarAutoRefresh() {
@@ -1615,7 +1627,10 @@
 
     function poblarFiltros() {
       const anios = [...new Set(DB.transacciones.map(t => t.anio).filter(Boolean))].sort().reverse();
+      const _hoyPer = new Date();
+      const _perActual = _hoyPer.getFullYear() + String(_hoyPer.getMonth() + 1).padStart(2, '0');
       const periodosSet = new Set([
+        _perActual,
         ...DB.transacciones.map(t => t.periodo).filter(Boolean),
         ...DB.presupuestos.map(p => p.periodo).filter(Boolean)
       ]);
@@ -3364,6 +3379,12 @@
     (function () {
       const APPS_SCRIPT_AUTH = "https://script.google.com/macros/s/AKfycbzPzfZOT0Dm_JD_in-6LfTlgbdr-eYYiko0SuAOlBtFbfAi5SY8N5YOq80Pm13KnLVMqQ/exec";
       const REQUIRE_PAYMENT = true;
+      window.__FP_EMPTY_MODE = REQUIRE_PAYMENT;
+
+      function persistirProLocal() {
+        if (!window.__FP_EMPTY_MODE || typeof DB === 'undefined') return;
+        try { localStorage.setItem('da_fp_v3_pro_db', JSON.stringify(DB)); } catch (_) {}
+      }
 
       const KEY_SCRIPT = 'da_fp_user_apps_script_url';
       const KEY_SHEET_ID = 'da_fp_user_sheet_id';
@@ -3556,6 +3577,7 @@
       if (typeof _origRefrescarVistas === 'function') {
         window.refrescarVistas = function () {
           _origRefrescarVistas();
+          persistirProLocal();
           renderDashboardCalendario();
         };
       }
