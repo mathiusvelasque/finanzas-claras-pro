@@ -1035,7 +1035,7 @@
         </div>
         <div class="col-span-7">
           <label for="rg-desc" class="block text-[10px] font-bold uppercase tracking-wider text-ink-muted mb-1">Descripción (opcional)</label>
-          <input id="rg-desc" type="text" autocomplete="off" placeholder="Ej. Café, Tottus, Taxi..." onkeydown="rgEnter(event)" class="field w-full !py-2 !text-xs">
+          <input id="rg-desc" type="text" autocomplete="off" placeholder="Ej. Café, Supermercado, Taxi..." onkeydown="rgEnter(event)" class="field w-full !py-2 !text-xs">
         </div>
       </div>
 
@@ -1093,7 +1093,7 @@
         </label>
         <div id="ed-regla-box" class="hidden space-y-1.5 pt-1">
           <p class="text-[11px] text-ink-muted">Cada vez que llegue un correo con este texto, se renombrará con tu descripción y categoría:</p>
-          <input id="ed-regla-buscar" type="text" placeholder="Ej. TERESA o TOTTUS" class="field w-full !py-1.5 !text-xs">
+          <input id="ed-regla-buscar" type="text" placeholder="Ej. SUPERMERCADO o CAFE" class="field w-full !py-1.5 !text-xs">
         </div>
       </div>
 
@@ -1160,8 +1160,8 @@
       <div class="rounded-2xl bg-surface-subtle/70 border border-surface-border p-3.5 space-y-2.5">
         <div class="text-[11px] font-extrabold uppercase tracking-wider text-ink-muted">Nueva regla automática</div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-          <input id="gf-buscar" type="text" placeholder="Si contiene (ej. TERESA)" class="field !py-2 !text-xs">
-          <input id="gf-desc" type="text" placeholder="Poner descripción (ej. POLLO)" class="field !py-2 !text-xs">
+          <input id="gf-buscar" type="text" placeholder="Si contiene (ej. SUPERMERCADO)" class="field !py-2 !text-xs">
+          <input id="gf-desc" type="text" placeholder="Poner descripción (ej. Compras)" class="field !py-2 !text-xs">
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
           <select id="gf-cat" class="field !py-2 !text-xs"></select>
@@ -1387,39 +1387,37 @@
       return '•';
     }
 
-    // Datos demo realistas para vista previa local
+    // Datos de ejemplo 100% genéricos y ficticios (solo para vista demo)
     const DEMO_DATA = (() => {
       const MOLDE = [
-        ['INGRESO', 3800, 1,  'SUELDO MENSUAL',       'TRANSFERENCIA', 'SUELDO'],
-        ['INGRESO', 650,  12, 'CONSULTORÍA FREELO',   'YAPE',          'FREELO'],
-        ['EGRESO',  950,  2,  'ALQUILER DEPA',        'TRANSFERENCIA', 'GASTOS_FIJOS'],
-        ['EGRESO',  340,  4,  'TOTTUS SUPERMERCADO',  'TC INTERBANK',  'GASTOS_FIJOS'],
-        ['EGRESO',  145,  6,  'LUZ, AGUA E INTERNET', 'BBVA/PLIN',     'GASTOS_FIJOS'],
-        ['EGRESO',  195,  9,  'CENA Y SALIDA',        'TC BCP',        'DIVERSIÓN'],
-        ['EGRESO',  210,  11, 'ROPA Y CUIDADO',       'TC BBVA',       'GASTOS_PERSONALES'],
-        ['EGRESO',  120,  14, 'CURSO ONLINE',         'TC IO',         'EDUCACIÓN'],
-        ['EGRESO',  85,   17, 'FARMACIA INKAFARMA',   'YAPE',          'SALUD'],
-        ['EGRESO',  68,   19, 'CAFÉ Y ANTOJOS',       'YAPE',          'ANTOJOS'],
-        ['EGRESO',  95,   21, 'COMBUSTIBLE MOTO',     'IBK/PLIN',      'MOTO'],
-        ['EGRESO',  28.5, 23, 'TERESA SAC',           'YAPE',          'SIN ASIGNAR'],
-        ['EGRESO',  84.9, 24, 'HIPERMERCADOS TOTTUS S.A', 'TC INTERBANK', 'SIN ASIGNAR'],
-        ['EGRESO',  450,  3,  'FONDO DE EMERGENCIA',  'TRANSFERENCIA', 'AHORRA'],
-        ['EGRESO',  900,  5,  'ETF S&P 500',          'TRANSFERENCIA', 'INVERSION']
+        ['INGRESO', 3500, 1,  'Sueldo mensual (Ejemplo)',    'TRANSFERENCIA', 'SUELDO'],
+        ['INGRESO', 500,  10, 'Ingreso extra (Ejemplo)',     'YAPE',          'FREELO'],
+        ['EGRESO',  900,  2,  'Alquiler mensual',            'TRANSFERENCIA', 'GASTOS_FIJOS'],
+        ['EGRESO',  320,  5,  'Supermercado (Ejemplo)',      'TC INTERBANK',  'GASTOS_FIJOS'],
+        ['EGRESO',  150,  7,  'Servicios básicos',           'BBVA/PLIN',     'GASTOS_FIJOS'],
+        ['EGRESO',  140,  11, 'Restaurante (Ejemplo)',       'TC BCP',        'DIVERSIÓN'],
+        ['EGRESO',  160,  14, 'Compras personales',          'TC BBVA',       'GASTOS_PERSONALES'],
+        ['EGRESO',  110,  16, 'Curso online (Ejemplo)',      'TC INTERBANK',  'EDUCACIÓN'],
+        ['EGRESO',  75,   18, 'Salud y bienestar',           'YAPE',          'SALUD'],
+        ['EGRESO',  55,   20, 'Café y snacks (Ejemplo)',     'YAPE',          'ANTOJOS'],
+        ['EGRESO',  45,   22, 'Comercio ejemplo 1',          'YAPE',          'SIN ASIGNAR'],
+        ['EGRESO',  400,  3,  'Fondo de emergencia',         'TRANSFERENCIA', 'AHORRA'],
+        ['EGRESO',  600,  6,  'Ahorro / Inversión mensual',  'TRANSFERENCIA', 'INVERSION']
       ];
       const PSTO = [
-        ['GASTOS_FIJOS', 36], ['GASTOS_PERSONALES', 10], ['DIVERSIÓN', 10],
-        ['EDUCACIÓN', 5], ['SALUD', 4], ['ANTOJOS', 3], ['MOTO', 4], ['AHORRA', 10], ['INVERSION', 18]
+        ['GASTOS_FIJOS', 38], ['GASTOS_PERSONALES', 12], ['DIVERSIÓN', 10],
+        ['EDUCACIÓN', 6], ['SALUD', 5], ['ANTOJOS', 4], ['AHORRA', 10], ['INVERSION', 15]
       ];
-      const BASE = 4450;
+      const BASE = 4000;
       const hoy = new Date();
       const transacciones = [], presupuestos = [];
       [2, 1, 0].forEach((atras, m) => {
         const d = new Date(hoy.getFullYear(), hoy.getMonth() - atras, 1);
         const y = d.getFullYear(), mm = String(d.getMonth() + 1).padStart(2, '0'), periodo = `${y}${mm}`;
-        const factor = [0.94, 1.05, 0.98][m];
+        const factor = [0.95, 1.03, 0.98][m];
         MOLDE.forEach(([tipo, monto, dia, desc, cuenta, cat], i) => {
           const fijo = ['SUELDO', 'AHORRA', 'INVERSION'].includes(cat);
-          const valor = Math.round((fijo ? monto : monto * factor * (0.88 + ((i * 5 + m * 3) % 8) / 25)) * 100) / 100;
+          const valor = Math.round((fijo ? monto : monto * factor) * 100) / 100;
           const diaReal = atras === 0 ? Math.min(dia, Math.max(1, hoy.getDate())) : Math.min(dia, 28);
           transacciones.push({
             id: `D${m}-${i}`, fila: transacciones.length + 2, tipo_mov: tipo, monto: valor,
@@ -1434,18 +1432,16 @@
         presupuestos,
         tarjetas: TARJETAS,
         gastosFrecuentes: [
-          { fila: 2, textoBuscar: 'TERESA', descripcionNueva: 'POLLO', categoria: 'GASTOS_FIJOS', cuenta: 'YAPE' },
-          { fila: 3, textoBuscar: 'TOTTUS', descripcionNueva: 'TOTTUS', categoria: 'GASTOS_FIJOS', cuenta: '' }
+          { fila: 2, textoBuscar: 'SUPERMERCADO', descripcionNueva: 'Supermercado', categoria: 'GASTOS_FIJOS', cuenta: '' }
         ],
         opciones: {
-          categorias: ['GASTOS_FIJOS', 'GASTOS_PERSONALES', 'DIVERSIÓN', 'EDUCACIÓN', 'AHORRA', 'INVERSION', 'SALUD', 'ANTOJOS', 'MOTO', 'SUELDO', 'FREELO'],
-          cuentas: ['YAPE', 'IBK/PLIN', 'BBVA/PLIN', 'TC BCP', 'TC INTERBANK', 'TC IO', 'TC SCOTIABANK', 'TC BBVA', 'TRANSFERENCIA', 'EFECTIVO'],
+          categorias: ['GASTOS_FIJOS', 'GASTOS_PERSONALES', 'DIVERSIÓN', 'EDUCACIÓN', 'AHORRA', 'INVERSION', 'SALUD', 'ANTOJOS', 'SUELDO', 'FREELO'],
+          cuentas: ['YAPE', 'IBK/PLIN', 'BBVA/PLIN', 'TC BCP', 'TC INTERBANK', 'TC SCOTIABANK', 'TC BBVA', 'TRANSFERENCIA', 'EFECTIVO'],
           alertas: []
         },
         plantillaPsto: { montoBase: BASE, filas: PSTO.map(([c, p]) => ({ categoria: c, porcentaje: p / 100, presupuesto: Math.round(BASE * p / 100) })) }
       };
     })();
-
     // ==========================================================
     // 3. ARRANQUE, CACHÉ LOCAL Y AUTO-SYNC SHEET ↔ APP
     // ==========================================================
@@ -1660,7 +1656,7 @@
 
     function actualizarCatalogos() {
       const OP = DB.opciones || {};
-      const catsBase = (OP.categorias && OP.categorias.length) ? OP.categorias : ['GASTOS_FIJOS', 'GASTOS_PERSONALES', 'DIVERSIÓN', 'EDUCACIÓN', 'AHORRA', 'INVERSION', 'SALUD', 'ANTOJOS', 'MOTO', 'SUELDO', 'FREELO'];
+      const catsBase = (OP.categorias && OP.categorias.length) ? OP.categorias : ['GASTOS_FIJOS', 'GASTOS_PERSONALES', 'DIVERSIÓN', 'EDUCACIÓN', 'AHORRA', 'INVERSION', 'SALUD', 'ANTOJOS', 'SUELDO', 'FREELO'];
       const catsTx = DB.transacciones.map(t => t.categoria).filter(Boolean);
       const catsPsto = DB.presupuestos.map(p => p.categoria).filter(Boolean);
       catalogoCategorias = [...new Set([...catsTx, ...catsPsto, ...catsBase])].sort();
@@ -2115,7 +2111,7 @@
       const box = document.getElementById('gf-lista');
       if (!box) return;
       if (!lista.length) {
-        box.innerHTML = `<div class="rounded-2xl border border-dashed border-surface-border p-6 text-center text-xs text-ink-muted">Aún no hay reglas. Ej: si contiene <b>TERESA</b> → descripción <b>POLLO</b> y categoría <b>GASTOS_FIJOS</b>.</div>`;
+        box.innerHTML = `<div class="rounded-2xl border border-dashed border-surface-border p-6 text-center text-xs text-ink-muted">Aún no hay reglas. Ej: si contiene <b>COMERCIO</b> → descripción <b>COMPRAS</b> y categoría <b>GASTOS_FIJOS</b>.</div>`;
         return;
       }
       box.innerHTML = lista.map((r, i) => `
@@ -2156,7 +2152,7 @@
       const descripcionNueva = (document.getElementById('gf-desc').value || '').trim();
       const categoria = document.getElementById('gf-cat').value;
       const cuenta = document.getElementById('gf-cta').value;
-      if (!textoBuscar) return mostrarToast('Escribe el texto a buscar (ej. TERESA)', true);
+      if (!textoBuscar) return mostrarToast('Escribe el texto a buscar (ej. SUPERMERCADO)', true);
       if (!categoria) return mostrarToast('Elige una categoría', true);
 
       const regla = { textoBuscar, descripcionNueva, categoria, cuenta };
@@ -3412,9 +3408,8 @@
           </div>
         </details>
 
-        <div class="grid grid-cols-2 gap-2 pt-2 border-t border-surface-border">
-          <button type="button" onclick="exportarCSVWeb()" class="py-2.5 px-3 rounded-2xl bg-surface-subtle hover:bg-surface-border/60 border border-surface-border text-xs font-bold transition">📥 Exportar CSV</button>
-          <button type="button" onclick="restaurarDemoWeb()" class="py-2.5 px-3 rounded-2xl bg-surface-subtle hover:bg-surface-border/60 border border-surface-border text-xs font-bold transition">🧪 Ver datos demo</button>
+        <div class="grid grid-cols-1 gap-2 pt-2 border-t border-surface-border">
+          <button type="button" onclick="exportarCSVWeb()" class="py-2.5 px-3 rounded-2xl bg-surface-subtle hover:bg-surface-border/60 border border-surface-border text-xs font-bold transition">📥 Exportar mis movimientos a CSV</button>
         </div>
       </div>
     </div>
@@ -3838,6 +3833,10 @@
       window.revisarCambios = function (forzar) {
         if (hayGAS()) return _origRevisarCambios(forzar);
         if (forzar) {
+          if (!REQUIRE_PAYMENT) {
+            mostrarToast('🔒 Sincronización con Gmail y Google Sheets disponible en la versión completa');
+            return;
+          }
           if (getUserSheetId() && getUserScriptUrl()) return sincronizarDesdeSheetWeb(true);
           abrirModalSheet();
         }
@@ -3910,11 +3909,15 @@
       function initWebBridge() {
         actualizarUISheetWeb();
         renderDashboardCalendario();
+        if (!REQUIRE_PAYMENT) {
+          const btnSheet = document.getElementById('btn-sheet-modal');
+          if (btnSheet) btnSheet.classList.add('hidden');
+        }
         if (REQUIRE_PAYMENT) {
           const savedEmail = (localStorage.getItem(KEY_VERIFIED_EMAIL) || '').trim();
           if (savedEmail) desbloquearAppPro();
         }
-        if (!hayGAS() && getUserSheetId() && getUserScriptUrl()) {
+        if (REQUIRE_PAYMENT && !hayGAS() && getUserSheetId() && getUserScriptUrl()) {
           sincronizarDesdeSheetWeb(false);
         }
       }
