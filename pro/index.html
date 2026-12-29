@@ -300,8 +300,8 @@
 
       <!-- Utilities -->
       <div class="flex items-center gap-1.5 shrink-0">
-        <button id="btn-sheet-modal" onclick="abrirModalSheet()" class="relative w-9 h-9 rounded-full border border-surface-border bg-surface-card text-ink-muted hover:text-ink-primary hover:border-accent/60 transition flex items-center justify-center" title="Conectar Google Sheet y recursos" aria-label="Google Sheet">
-          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8"/><path d="M8 17h8"/></svg>
+        <button id="btn-sheet-modal" onclick="abrirModalSheet()" class="relative w-9 h-9 rounded-full border border-surface-border bg-surface-card text-ink-muted hover:text-ink-primary hover:border-accent/60 transition flex items-center justify-center" title="Carpeta V3.0.0, tu copia propia y tutorial" aria-label="Carpeta V3 y Google Sheet">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
           <span id="sheet-dot" class="hidden absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-accent ring-2 ring-surface-card"></span>
         </button>
         <button id="btn-refresh" onclick="revisarCambios(true)" class="w-9 h-9 rounded-full border border-surface-border bg-surface-card text-ink-muted hover:text-ink-primary hover:border-accent/60 transition flex items-center justify-center" title="Sincronizar Gmail y Sheet" aria-label="Sincronizar">
@@ -358,7 +358,23 @@
     <!-- ================================================================== -->
     <section id="vista-inicio" class="space-y-6">
 
-      <!-- 1A. HERO BALANCE CARD -->
+            <!-- BANNER ACCESO CLIENTES: CARPETA V3.0.0 + COPIA PROPIA + TUTORIAL -->
+      <div id="pro-kit-banner" class="bg-surface-card rounded-3xl border border-accent/35 p-4 sm:p-5 shadow-xs space-y-3">
+        <div class="flex items-start justify-between gap-3">
+          <div class="space-y-1">
+            <span class="inline-flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-accent/15 text-accent">📂 Kit Oficial V3.0.0 · 100% tuyo</span>
+            <h2 class="text-sm sm:text-base font-extrabold tracking-tight">Crea tu propia copia en tu Google Drive</h2>
+            <p class="text-xs text-ink-muted leading-relaxed">Para tu total privacidad, <b class="text-ink-primary">tú eres el único dueño de tu Google Sheet y tus datos</b>. Abre la carpeta oficial, crea tu copia personal y sigue el video tutorial paso a paso.</p>
+          </div>
+          <button type="button" onclick="document.getElementById('pro-kit-banner').classList.add('hidden')" class="w-7 h-7 rounded-full hover:bg-surface-subtle text-ink-muted hover:text-ink-primary text-xs font-bold shrink-0 flex items-center justify-center" title="Ocultar aviso">✕</button>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+          <a href="https://drive.google.com/drive/folders/1y8BRKo8iBLhwRXQb6fZO1yg7b-eJCiD_?usp=sharing" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 py-2.5 px-3.5 rounded-2xl bg-accent text-accent-fg text-xs font-extrabold hover:opacity-90 transition shadow-xs">📂 Abrir Carpeta V3.0.0 ↗</a>
+          <a href="https://docs.google.com/spreadsheets/d/1fpKlP9Dh5dg8UHpe9nCT0lF9zMbEW4z1NjgOy4lgYTY/copy" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 py-2.5 px-3.5 rounded-2xl bg-surface-subtle hover:border-accent/60 border border-surface-border text-xs font-extrabold transition">📋 Crear mi propia copia ↗</a>
+          <button type="button" onclick="abrirModalSheet()" class="flex items-center justify-center gap-2 py-2.5 px-3.5 rounded-2xl bg-surface-subtle hover:border-accent/60 border border-surface-border text-xs font-bold transition">🎥 Tutorial y vincular Sheet</button>
+        </div>
+      </div>
+<!-- 1A. HERO BALANCE CARD -->
       <div class="bg-surface-card rounded-3xl border border-surface-border p-5 sm:p-6 shadow-xs">
         <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
           <div class="flex items-center gap-1.5 bg-surface-subtle p-1 rounded-full border border-surface-border">
@@ -3152,7 +3168,7 @@
         </div>
         <div class="text-[11px] font-extrabold uppercase tracking-widest text-accent">Acceso Exclusivo Clientes · Data Academy</div>
         <h2 class="text-xl font-extrabold tracking-tight text-ink-primary">Finanzas Personales V3</h2>
-        <p class="text-xs text-ink-muted">Ingresa el correo Gmail con el que realizaste tu compra para desbloquear tu App y tu Google Sheet.</p>
+        <p class="text-xs text-ink-muted">Ingresa el correo Gmail con el que realizaste tu compra para acceder a tu Carpeta V3.0.0, tu copia privada y tu App.</p>
       </div>
       <form id="form-verificar-pago" onsubmit="verificarAccesoPago(event)" class="p-6 space-y-4">
         <div>
@@ -3173,94 +3189,95 @@
       </form>
     </div>
   </div>
-  <!-- ================= MODAL GOOGLE SHEET Y RECURSOS ================= -->
+  <!-- ================= MODAL CARPETA V3.0.0, COPIA PROPIA Y TUTORIAL ================= -->
   <div id="modal-sheet" class="hidden fixed inset-0 z-[65] sheet-backdrop flex items-end sm:items-center justify-center sm:p-4" onclick="if(event.target===this)cerrarModalSheet()">
     <div class="animate-sheet bg-surface-card border border-surface-border rounded-t-3xl sm:rounded-3xl w-full sm:max-w-lg shadow-2xl overflow-hidden max-h-[92dvh] overflow-y-auto">
       <div class="flex items-center justify-between px-5 py-4 border-b border-surface-border bg-surface-subtle/50">
         <div>
-          <h3 class="text-sm font-extrabold tracking-tight">Google Sheet y Recursos · V3</h3>
-          <p class="text-[11px] text-ink-muted">Conecta tu copia personal en 1 clic sin tocar código</p>
+          <h3 class="text-sm font-extrabold tracking-tight">Carpeta V3.0.0 y Tu Propio Sheet</h3>
+          <p class="text-[11px] text-ink-muted">Crea tu copia privada en tu Google Drive · Tú eres el único dueño</p>
         </div>
         <button type="button" onclick="cerrarModalSheet()" class="w-8 h-8 rounded-full hover:bg-surface-subtle text-ink-muted hover:text-ink-primary font-bold flex items-center justify-center">✕</button>
       </div>
 
       <div class="p-5 space-y-4">
-        <!-- Estado conectado -->
-        <div id="mi-sheet-conectado" class="hidden p-3.5 rounded-2xl bg-accent/10 border border-accent/30 flex flex-wrap items-center justify-between gap-2 text-xs">
-          <div class="min-w-0">
-            <div class="font-extrabold text-accent">🟢 Tu Google Sheet personal está conectado</div>
-            <div id="lbl-mi-sheet-nombre" class="text-[11px] text-ink-muted truncate mt-0.5"></div>
-          </div>
-          <a id="link-mi-sheet" href="https://docs.google.com/spreadsheets/d/1-LR7QnMumWxJ3qUMYuTt6V_65GfuCRQVN3J3846ukUA/edit" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-accent text-accent-fg text-xs font-extrabold hover:opacity-90 transition shrink-0">📊 Abrir mi Sheet ↗</a>
-        </div>
-
-        <!-- Formulario 1 clic -->
+        <!-- Paso 1: Carpeta V3.0.0 y copia propia -->
         <div class="p-4 rounded-2xl bg-surface-subtle/60 border border-surface-border space-y-3">
           <div>
-            <span class="inline-block text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full bg-accent/15 text-accent">Activación Automática · 1 Clic</span>
-            <p class="text-xs text-ink-muted mt-1.5 leading-relaxed">Ingresa tu nombre y Gmail para crear tu copia limpia de <b class="text-ink-primary">Finanzas Personales V3</b> ya conectada con esta App.</p>
+            <span class="inline-block text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full bg-accent/15 text-accent">Paso 1 · Tu copia 100% privada</span>
+            <p class="text-xs text-ink-muted mt-1.5 leading-relaxed">Abre la carpeta <b class="text-ink-primary">V3.0.0</b> o haz clic en <b class="text-ink-primary">Crear mi propia copia</b> con tu cuenta de Google. Así el archivo queda guardado únicamente en <b class="text-ink-primary">tu propio Google Drive</b> y nadie más tiene acceso a tus finanzas.</p>
           </div>
-          <form id="form-auto-sheet" onsubmit="activarSheetAutomatico(event)" class="space-y-2.5">
-            <div class="grid sm:grid-cols-2 gap-2">
-              <input type="text" id="auto-nombre" required placeholder="Tu nombre" class="field w-full text-xs">
-              <input type="email" id="auto-email" required placeholder="tucorreo@gmail.com" class="field w-full text-xs">
-            </div>
-            <button type="submit" id="btn-auto-sheet" class="w-full py-2.5 px-4 rounded-2xl bg-accent text-accent-fg text-xs font-extrabold hover:opacity-90 transition shadow-xs">🚀 Crear y conectar mi Google Sheet</button>
-          </form>
-          <p id="acc-sync-msg" class="text-xs font-semibold text-ink-muted hidden"></p>
-        </div>
-
-        <!-- Acciones rápidas de sincronización -->
-        <div class="grid grid-cols-2 gap-2">
-          <button type="button" onclick="sincronizarDesdeSheetWeb(true)" class="py-2.5 px-3 rounded-2xl bg-surface-subtle hover:bg-surface-border/60 border border-surface-border text-xs font-bold transition">🔄 Traer del Sheet</button>
-          <button type="button" onclick="subirTodosAlSheetWeb()" class="py-2.5 px-3 rounded-2xl bg-surface-subtle hover:bg-surface-border/60 border border-surface-border text-xs font-bold transition">☁️ Subir al Sheet</button>
-          <button type="button" onclick="exportarCSVWeb()" class="py-2.5 px-3 rounded-2xl bg-surface-subtle hover:bg-surface-border/60 border border-surface-border text-xs font-bold transition">📥 Exportar CSV</button>
-          <button type="button" onclick="restaurarDemoWeb()" class="py-2.5 px-3 rounded-2xl bg-surface-subtle hover:bg-surface-border/60 border border-surface-border text-xs font-bold transition">🧪 Ver datos demo</button>
-        </div>
-
-        <!-- Recursos -->
-        <div class="pt-3 border-t border-surface-border space-y-2">
-          <div class="text-xs font-extrabold text-ink-primary">📂 Recursos y manuales</div>
           <div class="grid sm:grid-cols-2 gap-2">
-            <a href="https://docs.google.com/spreadsheets/d/1-LR7QnMumWxJ3qUMYuTt6V_65GfuCRQVN3J3846ukUA/copy" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-2xl bg-surface-subtle hover:border-accent/60 border border-surface-border text-xs font-bold transition">📋 Copiar plantilla manual ↗</a>
-            <a href="https://drive.google.com/drive/folders/1FYfaNiw2aRRhIle0ZVpOaAkTM_Lpah-1" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-2xl bg-surface-subtle hover:border-accent/60 border border-surface-border text-xs font-bold transition">📂 Carpeta Drive (Manuales) ↗</a>
-            <a href="https://campus.dataacademylatam.com" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-2xl bg-surface-subtle hover:border-accent/60 border border-surface-border text-xs font-bold transition">🎓 Campus de Tutoriales ↗</a>
-            <a href="https://wa.me/51986575257?text=Hola%2C%20ya%20tengo%20acceso%20a%20Finanzas%20Personales%20V3%20y%20necesito%20ayuda" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-2xl bg-accent/15 text-accent border border-accent/30 text-xs font-extrabold hover:bg-accent/25 transition">💬 Soporte WhatsApp ↗</a>
+            <a href="https://drive.google.com/drive/folders/1y8BRKo8iBLhwRXQb6fZO1yg7b-eJCiD_?usp=sharing" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-2xl bg-accent text-accent-fg text-xs font-extrabold hover:opacity-90 transition shadow-xs">📂 Carpeta V3.0.0 (Drive) ↗</a>
+            <a href="https://docs.google.com/spreadsheets/d/1fpKlP9Dh5dg8UHpe9nCT0lF9zMbEW4z1NjgOy4lgYTY/copy" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-2xl bg-surface-card hover:border-accent/60 border border-surface-border text-xs font-extrabold transition">📋 Crear mi propia copia ↗</a>
           </div>
         </div>
 
-        <!-- Configuración avanzada -->
+        <!-- Paso 2: Video tutorial -->
+        <div class="p-4 rounded-2xl bg-surface-subtle/60 border border-surface-border space-y-2.5">
+          <div>
+            <span class="inline-block text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full bg-sem-info/15 text-sem-info">Paso 2 · Video Tutorial</span>
+            <p class="text-xs text-ink-muted mt-1.5 leading-relaxed">Te enviaremos el <b class="text-ink-primary">video tutorial paso a paso</b> donde te mostramos cómo crear tu propia copia en tu Drive, activar la lectura automática de Gmail y abrir tu App conectada a tu propio Sheet.</p>
+          </div>
+          <div class="grid sm:grid-cols-2 gap-2">
+            <a href="https://campus.dataacademylatam.com" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-2xl bg-surface-card hover:border-accent/60 border border-surface-border text-xs font-bold transition">🎓 Campus de Tutoriales ↗</a>
+            <a href="https://wa.me/51986575257?text=Hola%2C%20ya%20tengo%20acceso%20a%20Finanzas%20Personales%20V3%20y%20quiero%20el%20video%20tutorial%20para%20crear%20mi%20copia%20propia" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-2xl bg-accent/15 text-accent border border-accent/30 text-xs font-extrabold hover:bg-accent/25 transition">💬 Pedir video / Soporte ↗</a>
+          </div>
+        </div>
+
+        <!-- Estado de Sheet vinculado (si el usuario vinculó el suyo propio) -->
+        <div id="mi-sheet-conectado" class="hidden p-3.5 rounded-2xl bg-accent/10 border border-accent/30 flex flex-wrap items-center justify-between gap-2 text-xs">
+          <div class="min-w-0">
+            <div class="font-extrabold text-accent">🟢 Tu Google Sheet propio está vinculado</div>
+            <div id="lbl-mi-sheet-nombre" class="text-[11px] text-ink-muted truncate mt-0.5"></div>
+          </div>
+          <a id="link-mi-sheet" href="#" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-accent text-accent-fg text-xs font-extrabold hover:opacity-90 transition shrink-0">📊 Abrir mi Sheet ↗</a>
+        </div>
+
+        <!-- Paso 3: Vincular tu propio Sheet / Apps Script -->
         <details class="ayuda pt-2 border-t border-surface-border">
-          <summary>⚙️ Configuración avanzada (URL /exec o vincular Sheet propio)</summary>
+          <summary>⚙️ Paso 3 (opcional): Vincular tu propio Google Sheet y conector /exec</summary>
           <div class="caja space-y-2.5">
+            <p class="text-[11px]">Si ya creaste tu copia propia en tu Drive e implementaste tu conector Apps Script, pega aquí tus enlaces para sincronizar desde esta vista:</p>
             <div class="flex gap-2">
-              <input type="url" id="acc-script-url" placeholder="https://script.google.com/macros/s/.../exec" class="field flex-1 !py-2 text-xs">
-              <button type="button" onclick="guardarConexionSheetWeb()" class="px-3 py-2 rounded-xl bg-accent text-accent-fg text-xs font-bold shrink-0">Guardar</button>
+              <input type="url" id="acc-custom-sheet" placeholder="Link de TU Google Sheet (docs.google.com/spreadsheets/d/...)" class="field flex-1 !py-2 text-xs">
+              <button type="button" onclick="guardarSheetPropioWeb()" class="px-3 py-2 rounded-xl bg-accent text-accent-fg text-xs font-bold shrink-0">Vincular</button>
             </div>
             <div class="flex gap-2">
-              <input type="url" id="acc-custom-sheet" placeholder="Link de tu Google Sheet propio (docs.google.com/spreadsheets/d/...)" class="field flex-1 !py-2 text-xs">
-              <button type="button" onclick="guardarSheetPropioWeb()" class="px-3 py-2 rounded-xl bg-surface-card border border-surface-border text-ink-primary text-xs font-bold shrink-0">Vincular</button>
+              <input type="url" id="acc-script-url" placeholder="Tu URL /exec de Apps Script (https://script.google.com/macros/s/.../exec)" class="field flex-1 !py-2 text-xs">
+              <button type="button" onclick="guardarConexionSheetWeb()" class="px-3 py-2 rounded-xl bg-surface-card border border-surface-border text-ink-primary text-xs font-bold shrink-0">Guardar</button>
+            </div>
+            <p id="acc-sync-msg" class="text-xs font-semibold text-ink-muted hidden"></p>
+            <div class="grid grid-cols-2 gap-2 pt-1">
+              <button type="button" onclick="sincronizarDesdeSheetWeb(true)" class="py-2 px-3 rounded-xl bg-surface-card hover:border-accent/60 border border-surface-border text-xs font-bold transition">🔄 Traer del Sheet</button>
+              <button type="button" onclick="subirTodosAlSheetWeb()" class="py-2 px-3 rounded-xl bg-surface-card hover:border-accent/60 border border-surface-border text-xs font-bold transition">☁️ Subir al Sheet</button>
             </div>
           </div>
         </details>
+
+        <!-- Utilidades rápidas -->
+        <div class="grid grid-cols-2 gap-2 pt-2 border-t border-surface-border">
+          <button type="button" onclick="exportarCSVWeb()" class="py-2.5 px-3 rounded-2xl bg-surface-subtle hover:bg-surface-border/60 border border-surface-border text-xs font-bold transition">📥 Exportar CSV</button>
+          <button type="button" onclick="restaurarDemoWeb()" class="py-2.5 px-3 rounded-2xl bg-surface-subtle hover:bg-surface-border/60 border border-surface-border text-xs font-bold transition">🧪 Ver datos demo</button>
+        </div>
       </div>
     </div>
   </div>
-  <!-- ================= PUENTE WEB CONECTOR (GOOGLE SHEETS + BD_CLIENTE) ================= -->
+  <!-- ================= PUENTE WEB (BD_CLIENTE + VINCULAR SHEET PROPIO) ================= -->
   <script>
     (function () {
-      const APPS_SCRIPT_DEFAULT = "https://script.google.com/macros/s/AKfycbzPzfZOT0Dm_JD_in-6LfTlgbdr-eYYiko0SuAOlBtFbfAi5SY8N5YOq80Pm13KnLVMqQ/exec";
+      const APPS_SCRIPT_AUTH = "https://script.google.com/macros/s/AKfycbzPzfZOT0Dm_JD_in-6LfTlgbdr-eYYiko0SuAOlBtFbfAi5SY8N5YOq80Pm13KnLVMqQ/exec";
       const REQUIRE_PAYMENT = true;
 
-      const KEY_SCRIPT = 'da_fp_apps_script_url';
+      const KEY_SCRIPT = 'da_fp_user_apps_script_url';
       const KEY_SHEET_ID = 'da_fp_user_sheet_id';
       const KEY_SHEET_URL = 'da_fp_user_sheet_url';
       const KEY_SHEET_NAME = 'da_fp_user_sheet_name';
       const KEY_VERIFIED_EMAIL = 'da_fp_pro_verified_email';
       const KEY_VERIFIED_NAME = 'da_fp_pro_verified_name';
 
-      function getScriptUrl() {
-        return (localStorage.getItem(KEY_SCRIPT) || '').trim() || APPS_SCRIPT_DEFAULT;
+      function getUserScriptUrl() {
+        return (localStorage.getItem(KEY_SCRIPT) || '').trim();
       }
       function getUserSheetId() {
         return (localStorage.getItem(KEY_SHEET_ID) || '').trim();
@@ -3270,7 +3287,7 @@
         return new Promise((resolve, reject) => {
           const cb = 'fp_cb_' + Date.now() + '_' + Math.floor(Math.random() * 10000);
           const s = document.createElement('script');
-          const timer = setTimeout(() => { cleanup(); reject(new Error('Tiempo de espera agotado al conectar con Google Sheets.')); }, 20000);
+          const timer = setTimeout(() => { cleanup(); reject(new Error('Tiempo de espera agotado al conectar con Google.')); }, 20000);
           function cleanup() { clearTimeout(timer); delete window[cb]; if (s.parentNode) s.parentNode.removeChild(s); }
           window[cb] = (data) => { cleanup(); resolve(data); };
           s.onerror = () => { cleanup(); reject(new Error('No se pudo conectar con el servidor de Google.')); };
@@ -3280,7 +3297,7 @@
       }
 
       async function postSheet(payload) {
-        const url = getScriptUrl();
+        const url = getUserScriptUrl();
         if (!url) return null;
         try {
           await fetch(url, {
@@ -3304,7 +3321,7 @@
       }
 
       function actualizarUISheetWeb() {
-        const url = getScriptUrl();
+        const url = getUserScriptUrl();
         const sId = getUserSheetId();
         const sUrl = (localStorage.getItem(KEY_SHEET_URL) || '').trim();
         const sName = (localStorage.getItem(KEY_SHEET_NAME) || '').trim();
@@ -3334,40 +3351,9 @@
         if (modal) modal.classList.add('hidden');
       }
 
-      async function activarSheetAutomatico(e) {
-        e.preventDefault();
-        const btn = document.getElementById('btn-auto-sheet');
-        const nombre = (document.getElementById('auto-nombre').value || '').trim();
-        const email = (document.getElementById('auto-email').value || '').trim();
-        const url = getScriptUrl();
-        if (!url) return setSyncMsg('⚠️ Falta configurar la URL /exec en Configuración avanzada.', 'err');
-        btn.disabled = true;
-        btn.textContent = '⏳ Creando tu Google Sheet...';
-        setSyncMsg('Creando tu copia limpia personal y habilitando acceso a tu Gmail...', 'info');
-        try {
-          const res = await jsonp(url + '?action=crear_copia&nombre=' + encodeURIComponent(nombre) + '&email=' + encodeURIComponent(email));
-          if (res && res.ok && res.sheetId) {
-            localStorage.setItem(KEY_SHEET_ID, res.sheetId);
-            localStorage.setItem(KEY_SHEET_URL, res.sheetUrl);
-            localStorage.setItem(KEY_SHEET_NAME, res.sheetName || 'Finanzas Personales V3');
-            actualizarUISheetWeb();
-            setSyncMsg('✅ ¡Listo! Creamos "' + (res.sheetName || 'tu Sheet') + '" y lo compartimos con ' + email + '.', 'ok');
-            mostrarToast('✓ Google Sheet conectado');
-            sincronizarDesdeSheetWeb(false);
-          } else {
-            setSyncMsg('⚠️ ' + (res && res.error ? res.error : 'No se pudo crear la copia.'), 'err');
-          }
-        } catch (err) {
-          setSyncMsg('⚠️ ' + err.message, 'err');
-        } finally {
-          btn.disabled = false;
-          btn.textContent = '🚀 Crear y conectar mi Google Sheet';
-        }
-      }
-
       async function sincronizarDesdeSheetWeb(mostrarAviso) {
         const sId = getUserSheetId();
-        const url = getScriptUrl();
+        const url = getUserScriptUrl();
         if (!url || !sId) {
           if (mostrarAviso) abrirModalSheet();
           return;
@@ -3403,15 +3389,14 @@
                     alertas: []
                   }
                 : DEMO_DATA.opciones;
-              const nuevoDB = {
+              aplicarDatosNuevos({
                 transacciones: tx,
                 presupuestos: DB.presupuestos && DB.presupuestos.length ? DB.presupuestos : DEMO_DATA.presupuestos,
                 tarjetas: TARJETAS,
                 gastosFrecuentes: DB.gastosFrecuentes || DEMO_DATA.gastosFrecuentes,
                 opciones: opciones,
                 plantillaPsto: DB.plantillaPsto || DEMO_DATA.plantillaPsto
-              };
-              aplicarDatosNuevos(nuevoDB);
+              });
             }
             if (mostrarAviso) {
               setSyncMsg('✅ Sincronizado con "' + (res.spreadsheetName || 'tu Sheet') + '" (' + tx.length + ' movs).', 'ok');
@@ -3430,7 +3415,8 @@
 
       async function subirTodosAlSheetWeb() {
         const sId = getUserSheetId();
-        if (!sId) return setSyncMsg('⚠️ Primero crea o vincula tu Google Sheet arriba.', 'err');
+        const url = getUserScriptUrl();
+        if (!sId || !url) return setSyncMsg('⚠️ Primero vincula tu propio Sheet y tu URL /exec.', 'err');
         const lista = (DB && Array.isArray(DB.transacciones)) ? DB.transacciones : [];
         if (!lista.length) return setSyncMsg('No hay movimientos para subir.', 'info');
         setSyncMsg('⏳ Subiendo ' + lista.length + ' movimientos a tu hoja BD...', 'info');
@@ -3443,23 +3429,23 @@
         const raw = (document.getElementById('acc-custom-sheet').value || '').trim();
         const m = raw.match(/\/spreadsheets\/d\/([a-zA-Z0-9_-]+)/);
         const id = m ? m[1] : (/^[a-zA-Z0-9_-]{20,}$/.test(raw) ? raw : '');
-        if (!id) return setSyncMsg('⚠️ Pega un enlace válido de Google Sheets.', 'err');
+        if (!id) return setSyncMsg('⚠️ Pega un enlace válido de tu Google Sheet.', 'err');
         localStorage.setItem(KEY_SHEET_ID, id);
         localStorage.setItem(KEY_SHEET_URL, 'https://docs.google.com/spreadsheets/d/' + id + '/edit');
-        localStorage.setItem(KEY_SHEET_NAME, 'Google Sheet vinculado');
+        localStorage.setItem(KEY_SHEET_NAME, 'Mi Google Sheet propio');
         actualizarUISheetWeb();
-        setSyncMsg('✅ Sheet vinculado correctamente.', 'ok');
-        sincronizarDesdeSheetWeb(true);
+        setSyncMsg('✅ Tu Google Sheet propio quedó vinculado.', 'ok');
+        if (getUserScriptUrl()) sincronizarDesdeSheetWeb(true);
       }
 
       async function guardarConexionSheetWeb() {
         const url = (document.getElementById('acc-script-url').value || '').trim();
         if (!url || !url.startsWith('https://script.google.com/')) {
-          return setSyncMsg('⚠️ Pega una URL válida de Google Apps Script (/exec).', 'err');
+          return setSyncMsg('⚠️ Pega una URL válida de tu Google Apps Script (/exec).', 'err');
         }
         localStorage.setItem(KEY_SCRIPT, url);
         actualizarUISheetWeb();
-        setSyncMsg('⏳ Probando conexión...', 'info');
+        setSyncMsg('⏳ Probando tu conector...', 'info');
         try {
           const sId = getUserSheetId();
           const res = await jsonp(url + '?action=ping' + (sId ? '&sheetId=' + encodeURIComponent(sId) : ''));
@@ -3485,22 +3471,22 @@
         mostrarToast('✓ Vista previa con datos demo cargada');
       }
 
-      // Hook revisarCambios para usar Conector Web cuando no estamos dentro de GAS iframe
+      // Hook revisarCambios para abrir modal o sincronizar con el Sheet propio del cliente
       const _origRevisarCambios = window.revisarCambios;
       window.revisarCambios = function (forzar) {
         if (hayGAS()) return _origRevisarCambios(forzar);
         if (forzar) {
-          if (getUserSheetId()) return sincronizarDesdeSheetWeb(true);
+          if (getUserSheetId() && getUserScriptUrl()) return sincronizarDesdeSheetWeb(true);
           abrirModalSheet();
         }
       };
 
-      // Hook rgGuardar para enviar también al Google Sheet conectado en segundo plano
+      // Hook rgGuardar para enviar al Sheet propio del cliente si vinculó su /exec
       const _origRgGuardar = window.rgGuardar;
       window.rgGuardar = function () {
         const prevLen = (DB && DB.transacciones) ? DB.transacciones.length : 0;
         _origRgGuardar();
-        if (!hayGAS() && getUserSheetId() && DB && DB.transacciones && DB.transacciones.length > prevLen) {
+        if (!hayGAS() && getUserSheetId() && getUserScriptUrl() && DB && DB.transacciones && DB.transacciones.length > prevLen) {
           const nuevo = DB.transacciones[DB.transacciones.length - 1];
           postSheet({
             action: 'guardar',
@@ -3520,13 +3506,9 @@
       };
 
       // Paywall BD_CLIENTE (activo solo en /pro/)
-      function desbloquearAppPro(email, nombre) {
+      function desbloquearAppPro() {
         const gate = document.getElementById('paywall-gate');
         if (gate) gate.classList.add('hidden');
-        const autoEmail = document.getElementById('auto-email');
-        const autoNombre = document.getElementById('auto-nombre');
-        if (autoEmail && email && !autoEmail.value) autoEmail.value = email;
-        if (autoNombre && nombre && !autoNombre.value) autoNombre.value = nombre;
       }
 
       async function verificarAccesoPago(e) {
@@ -3543,13 +3525,13 @@
         msg.textContent = 'Consultando BD_CLIENTE...';
         if (noPag) noPag.classList.add('hidden');
         try {
-          const res = await jsonp(getScriptUrl() + '?action=verificar_cliente&email=' + encodeURIComponent(email));
+          const res = await jsonp(APPS_SCRIPT_AUTH + '?action=verificar_cliente&email=' + encodeURIComponent(email));
           if (res && res.ok && res.autorizado) {
             localStorage.setItem(KEY_VERIFIED_EMAIL, res.email || email);
             localStorage.setItem(KEY_VERIFIED_NAME, res.nombre || '');
             msg.className = 'text-xs font-bold text-center text-sem-pos';
             msg.textContent = '✅ ¡Bienvenido, ' + (res.nombre || email) + '! Acceso confirmado.';
-            setTimeout(() => desbloquearAppPro(res.email || email, res.nombre || ''), 450);
+            setTimeout(() => desbloquearAppPro(), 450);
           } else {
             msg.className = 'text-xs font-bold text-center text-sem-neg';
             msg.textContent = '❌ No encontramos este correo registrado como comprador.';
@@ -3568,10 +3550,9 @@
         actualizarUISheetWeb();
         if (REQUIRE_PAYMENT) {
           const savedEmail = (localStorage.getItem(KEY_VERIFIED_EMAIL) || '').trim();
-          const savedName = (localStorage.getItem(KEY_VERIFIED_NAME) || '').trim();
-          if (savedEmail) desbloquearAppPro(savedEmail, savedName);
+          if (savedEmail) desbloquearAppPro();
         }
-        if (!hayGAS() && getUserSheetId()) {
+        if (!hayGAS() && getUserSheetId() && getUserScriptUrl()) {
           sincronizarDesdeSheetWeb(false);
         }
       }
@@ -3580,7 +3561,7 @@
       document.addEventListener('keydown', (e) => { if (e.key === 'Escape') cerrarModalSheet(); });
 
       Object.assign(window, {
-        abrirModalSheet, cerrarModalSheet, activarSheetAutomatico,
+        abrirModalSheet, cerrarModalSheet,
         sincronizarDesdeSheetWeb, subirTodosAlSheetWeb, guardarSheetPropioWeb,
         guardarConexionSheetWeb, exportarCSVWeb, restaurarDemoWeb, verificarAccesoPago
       });
